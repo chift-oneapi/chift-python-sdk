@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.6.24 - 2026-12-03
+- invoicing: add `shipping_country` on invoices, the ISO 3166-1 country of the delivery address
+
 ## 0.6.23 - 2026-11-26
 - pagination: `all()` and `iter_all()` follow cursor pages on the endpoints that have them, so each page resumes where the last one stopped instead of making the API read every page before it again. An endpoint without cursor pages, or a cursor that expired between two pages, goes on by page number
 
