@@ -45851,6 +45851,21 @@
             "title": "Currency Exchange Rate",
             "description": "Exchange rate from the invoice currency to the connector's base currency, at the date of the invoice.",
             "default": 1
+          },
+          "shipping_country": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Shipping Country",
+            "description": "Country of the delivery address. Format: ISO 3166-1 codes.",
+            "examples": [
+              "FR"
+            ]
           }
         },
         "type": "object",
@@ -46796,6 +46811,21 @@
             "title": "Currency Exchange Rate",
             "description": "Exchange rate from the invoice currency to the connector's base currency, at the date of the invoice.",
             "default": 1
+          },
+          "shipping_country": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Shipping Country",
+            "description": "Country of the delivery address. Format: ISO 3166-1 codes.",
+            "examples": [
+              "FR"
+            ]
           },
           "pdf": {
             "anyOf": [
@@ -65563,6 +65593,21 @@
             "title": "Currency Exchange Rate",
             "description": "Exchange rate from the invoice currency to the connector's base currency, at the date of the invoice.",
             "default": 1
+          },
+          "shipping_country": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Shipping Country",
+            "description": "Country of the delivery address. Format: ISO 3166-1 codes.",
+            "examples": [
+              "FR"
+            ]
           }
         },
         "type": "object",
