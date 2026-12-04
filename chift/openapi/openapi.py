@@ -4519,7 +4519,9 @@ class ReadSyncMappingItem(BaseModel):
     description: Optional[str] = Field(None, title="Description")
     display_order: Optional[int] = Field(0, title="Display Order")
     challenge_question: Optional[str] = Field(None, title="Challenge Question")
-    conditions: Optional[Dict[str, Dict[str, Any]]] = Field(None, title="Conditions")
+    conditions: Optional[Dict[str, Union[Dict[str, Any], bool]]] = Field(
+        None, title="Conditions"
+    )
     values: List[ReadMappingItem] = Field(..., title="Values")
     hidden_source_ids: List[str] = Field(..., title="Hidden Source Ids")
     sub_mapping_name: str = Field(..., title="Sub Mapping Name")
@@ -12060,7 +12062,9 @@ class CreateSyncMappingToFieldItemInput(BaseModel):
     description: Optional[str] = Field(None, title="Description")
     display_order: Optional[int] = Field(0, title="Display Order")
     challenge_question: Optional[str] = Field(None, title="Challenge Question")
-    conditions: Optional[Dict[str, Dict[str, Any]]] = Field(None, title="Conditions")
+    conditions: Optional[Dict[str, Union[Dict[str, Any], bool]]] = Field(
+        None, title="Conditions"
+    )
     source_field: FieldItem
     target_field: FieldItem
     display_delete: Optional[bool] = Field(False, title="Display Delete")
@@ -12076,7 +12080,9 @@ class CreateSyncMappingToFieldItemOutput(BaseModel):
     description: Optional[str] = Field(None, title="Description")
     display_order: Optional[int] = Field(0, title="Display Order")
     challenge_question: Optional[str] = Field(None, title="Challenge Question")
-    conditions: Optional[Dict[str, Dict[str, Any]]] = Field(None, title="Conditions")
+    conditions: Optional[Dict[str, Union[Dict[str, Any], bool]]] = Field(
+        None, title="Conditions"
+    )
     source_field: FieldItem
     target_field: FieldItem
     display_delete: Optional[bool] = Field(False, title="Display Delete")
@@ -14444,7 +14450,9 @@ class CreateSyncMappingItemInput(BaseModel):
     description: Optional[str] = Field(None, title="Description")
     display_order: Optional[int] = Field(0, title="Display Order")
     challenge_question: Optional[str] = Field(None, title="Challenge Question")
-    conditions: Optional[Dict[str, Dict[str, Any]]] = Field(None, title="Conditions")
+    conditions: Optional[Dict[str, Union[Dict[str, Any], bool]]] = Field(
+        None, title="Conditions"
+    )
     sub_mappings: Optional[List[CreateSyncMappingToFieldItemInput]] = Field(
         [], title="Sub Mappings"
     )
@@ -14458,7 +14466,9 @@ class CreateSyncMappingItemOutput(BaseModel):
     description: Optional[str] = Field(None, title="Description")
     display_order: Optional[int] = Field(0, title="Display Order")
     challenge_question: Optional[str] = Field(None, title="Challenge Question")
-    conditions: Optional[Dict[str, Dict[str, Any]]] = Field(None, title="Conditions")
+    conditions: Optional[Dict[str, Union[Dict[str, Any], bool]]] = Field(
+        None, title="Conditions"
+    )
     sub_mappings: Optional[List[CreateSyncMappingToFieldItemOutput]] = Field(
         [], title="Sub Mappings"
     )
