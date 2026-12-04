@@ -11,11 +11,11 @@ We generate the models used in this SDK thanks to  [datamodel-code-generator](ht
 PYTHONPATH=. datamodel-codegen --input ./openapi.json --output openapi.py --output-model-type pydantic_v2.BaseModel --custom-formatters chift_formatter --use-double-quotes --allow-extra-fields
 ```
 
-you can also add a function in your zshrc (or equivalent) to make it easier:
+you can also add a function in your zshrc (or equivalent) to make it easier. It reads `/openapi.json?internal=true`: the public spec leaves out the routes only Chift uses, and their models with them.
 
 ```bash
 generate_openapi_models() {                                                                                                                                                                                                                                                                                       
-local url=${1:-http://127.0.0.1:8000/openapi.json}                                                                                                                                                                                                                                                              
+local url=${1:-http://127.0.0.1:8000/openapi.json?internal=true}                                                                                                                                                                                                                                                              
 curl -s "$url" | jq > openapi.json &&                                                                                                                                                                                                                                                                           
 python3 -c "
 import json
