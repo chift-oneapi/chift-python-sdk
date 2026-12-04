@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.6.25 - 2026-12-04
+- ecommerce: order line `quantity` and `current_quantity`, and refund and return line `quantity`, are floats, as WooCommerce and Magento sell fractional quantities. Whole quantities come back as `2.0`
+- payment: the transaction accounting category is `internal_move` again. `internal_move_in` and `internal_move_out` are removed: the API never returns them. A transaction's `amount` is signed from the balance's side and its `fee` is positive when charged
+- accounting: add `ledger_account` on payment methods
+- ecommerce: add `return_id` on refunds, the return a refund pays out
+- consumers: add the `AccessLinkItem`, `PostAccessLinkItem` and `PostReminderItem` models (access links and reminders)
+- syncs: add `step`, `redirect`, `language` and `stepper` on `CreateConsumerSyncItem`, the `questions` journey step, `shared` on questions, `from_date` and `to_date` on previews and `sha256` on releases
+- api: drop the `Communication` vertical, which the API no longer serves
+
 ## 0.6.24 - 2026-12-03
 - invoicing: add `shipping_country` on invoices, the ISO 3166-1 country of the delivery address
 
