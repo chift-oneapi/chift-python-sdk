@@ -4,6 +4,7 @@ from typing import Generic, List, Optional, TypeVar
 
 from pydantic import BaseModel, ConfigDict
 
+from .openapi import AccessLinkItem
 from .openapi import AccountBalance as AccountBalanceModel
 from .openapi import (
     AccountingCategoryItem,
@@ -276,6 +277,29 @@ class Consumer(ConsumerItem, extra="allow"):
         from chift.models.consumers.log import Log  # avoid circular import
 
         return Log(self.consumerid, self.connectionid)
+
+    @property
+    def AccessLink(self):
+        from chift.models.consumers.access_link import (
+            AccessLink,
+        )  # avoid circular import
+
+        return AccessLink(self.consumerid, self.connectionid)
+
+    @property
+    def EmailReminder(self):
+        from chift.models.consumers.email_reminder import (
+            EmailReminder,
+        )  # avoid circular import
+
+        return EmailReminder(self.consumerid, self.connectionid)
+
+
+# access links
+
+
+class AccessLink(AccessLinkItem):
+    pass
 
 
 # syncs
