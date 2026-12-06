@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.6.25 - 2026-12-06
+- pos: add the `location_id` filter on payments (`consumer.pos.Payment.all(params={"location_id": ...})`)
+- payment: transaction `amount` is signed from the balance's side (money going out is negative) and includes the fee; `fee` is positive when charged, so the balance moves by `amount - fee`
+- payment: `internal_move_out` and `internal_move_in` are removed, `internal_move` is back and no longer deprecated: the sign of the amount gives the direction. Breaking change for callers using the two values added in 0.6.22
+- accounting: add `ledger_account` on payment methods
+- commerce: add `return_id` on order refunds
+- consumers: add `AccessLink` (`consumer.AccessLink.create(...)`, `consumer.AccessLink.delete(id)`) to create and revoke stable links to the consumer's page
+- consumers: add `EmailReminder` (`consumer.EmailReminder.create(...)`) to send the consumer the reminder email to complete a sync or activate its connection
+- syncs: the consumer sync link accepts `step`, `redirect`, `language` and `stepper`; journeys gain a `questions` step
+- the Communication vertical is removed from the `Api` enum
+
 ## 0.6.24 - 2026-12-03
 - invoicing: add `shipping_country` on invoices, the ISO 3166-1 country of the delivery address
 

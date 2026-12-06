@@ -182,3 +182,30 @@ def test_tax_all_location_id(pos_consumer: Consumer, monkeypatch):
     path, params = calls[0]
     assert path.endswith("/pos/tax-rates")
     assert params["location_id"] == "loc-1"
+
+
+@pytest.mark.mock_chift_response(
+    {
+        "items": [
+            {
+                **pos.PAYMENT_ALL["items"][0],
+                "order_id": "order-001",
+                "order_creation_date": "2025-01-17T09:00:00Z",
+                "order_taxes": [{"tax_rate": 10.0, "total": 9.09, "tax_amount": 0.91}],
+            }
+        ],
+        "total": 1,
+        "page": 1,
+        "size": 50,
+    }
+)
+def test_payment_keeps_fields_outside_the_public_spec(pos_consumer: Consumer):
+    # order_creation_date and order_taxes are hidden from the public spec (Apitic only):
+    # the model must pass them through as extra fields
+    [payment] = pos_consumer.pos.Payment.all(params={"location_id": "loc-1"})
+
+    assert payment.order_creation_date == "2025-01-17T09:00:00Z"
+    assert payment.order_taxes == [
+        {"tax_rate": 10.0, "total": 9.09, "tax_amount": 0.91}
+    ]
+    assert payment.model_dump()["order_taxes"][0]["tax_amount"] == 0.91
