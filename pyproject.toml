@@ -1,15 +1,19 @@
 [tool.poetry]
 name = "chift"
-version = "0.6.25"
+version = "0.7.0"
 description = "Chift API client"
 authors = ["Henry Hertoghe <henry.hertoghe@chift.eu>"]
 readme = "README.md"
 packages = [{include = "chift"}]
 
 [tool.poetry.dependencies]
-python = ">=3.9"
+python = ">=3.10"
 pydantic = ">=2.7.2,<3.0.0"
-requests = ">=2.20"
+requests = ">=2.34.0"
+# Security floors for transitive deps of requests (SDK consumers don't use our lockfile)
+urllib3 = ">=2.8.0"
+certifi = ">=2026.10.18"
+idna = ">=3.15"
 
 [tool.poetry.group.dev.dependencies]
 pytest = ">=8.3.5,<9"
