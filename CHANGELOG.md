@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.7.0 - 2026-12-07
+- security: require patched versions of the HTTP stack: `requests>=2.34.0`, `urllib3>=2.8.0`, `certifi>=2026.10.18`, `idna>=3.15` (fixes CVE-2026-144304 in certifi and the high urllib3 CVEs, including CVE-2025-66418, CVE-2025-66471, CVE-2026-21441, CVE-2026-97687 and CVE-2026-97689). Projects pinning older versions of these packages will get a resolver conflict when upgrading
+- Python 3.9 is no longer supported, the SDK now requires Python 3.10+ (urllib3 2.8.0 dropped 3.9, which is end-of-life). Breaking change for callers still on 3.9
+- examples: `examples/sample.py` reads its credentials from `CHIFT_CLIENT_SECRET`, `CHIFT_CLIENT_ID` and `CHIFT_ACCOUNT_ID`
+
 ## 0.6.25 - 2026-12-06
 - pos: add the `location_id` filter on payments (`consumer.pos.Payment.all(params={"location_id": ...})`)
 - payment: transaction `amount` is signed from the balance's side (money going out is negative) and includes the fee; `fee` is positive when charged, so the balance moves by `amount - fee`
