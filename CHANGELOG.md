@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.7.1 - 2026-12-17
+- syncs: mapping and sub-mapping `conditions` accept boolean values, so syncs using `keepIfFilled` parse again (`Sync.get`, `Sync.all`)
+
 ## 0.7.0 - 2026-12-07
 - security: require patched versions of the HTTP stack: `requests>=2.34.0`, `urllib3>=2.8.0`, `certifi>=2026.10.18`, `idna>=3.15` (fixes CVE-2026-144304 in certifi and the high urllib3 CVEs, including CVE-2025-66418, CVE-2025-66471, CVE-2026-21441, CVE-2026-97687 and CVE-2026-97689). Projects pinning older versions of these packages will get a resolver conflict when upgrading
 - Python 3.9 is no longer supported, the SDK now requires Python 3.10+ (urllib3 2.8.0 dropped 3.9, which is end-of-life). Breaking change for callers still on 3.9
