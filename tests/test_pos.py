@@ -2,6 +2,7 @@ import pytest
 
 from chift.api.client import ChiftClient
 from chift.openapi.models import Consumer
+from chift.openapi.openapi import ClosureOperationType
 from tests.fixtures import pos
 
 
@@ -91,6 +92,10 @@ def test_location(pos_consumer: Consumer):
     for location in locations:
         assert location.id
 
+    first, second = locations
+    assert first.currency == "USD"
+    assert second.currency is None
+
 
 @pytest.mark.mock_chift_response(
     pos.ORDER_ALL, pos.ORDER_ALL["items"][0], pos.ORDER_ALL["items"][1]
@@ -119,9 +124,11 @@ def test_closure(pos_consumer: Consumer):
 
     assert closure.status
 
+    assert closure.closures[0].currency == "EUR"
+
     (operation,) = closure.closures[0].operations
 
-    assert operation.type == "withdrawal"
+    assert operation.type == ClosureOperationType.withdrawal
     assert operation.total == 50.0
 
 

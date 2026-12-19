@@ -83,6 +83,7 @@ LOCATION_ALL = {
             "id": "loc-001",
             "name": "Store 1",
             "timezone": "America/New_York",
+            "currency": "USD",
             "address": {
                 "address_type": "main",
                 "street": "123 Main Street",
@@ -181,6 +182,7 @@ CLOSURE = {
         {
             "id": "closure-001",
             "total": 234.0,
+            "currency": "EUR",
             "tax_amount": 39.0,
             "payments": [
                 {

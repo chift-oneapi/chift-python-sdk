@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.7.1 - 2026-12-19
+- pos: add `currency` on locations and closures, the ISO 4217 code of the location's or closure's currency when the POS gives one
+- pms: add `currency` on locations
+- pos: closure operation `type` is now the `ClosureOperationType` enum (`withdrawal`, `exceptional_withdrawal`, `deposit`, `adjustment`) instead of a free string. Breaking change for callers comparing it to a string: compare to `ClosureOperationType.withdrawal` or to `.value`
+- invoicing: add `credited_invoice_id` on invoices, the invoice a credit note credits
+- accounting: add `regulatory_transmissions` on journals (e.g. Veri*Factu)
+- openapi: `Type` stays the cube enum (`cube`, `view`); the new inline enums are named `JournalRegulatoryTransmissionType` and `ObjectFieldType`
+- syncs: regenerate the models of the consumer sync objects, issues, mappings and execution logs/transactions endpoints (`SyncIssue`, `ObjectItem`, `ObjectKindItem` and new action/issue models)
+
 ## 0.7.0 - 2026-12-07
 - security: require patched versions of the HTTP stack: `requests>=2.34.0`, `urllib3>=2.8.0`, `certifi>=2026.10.18`, `idna>=3.15` (fixes CVE-2026-144304 in certifi and the high urllib3 CVEs, including CVE-2025-66418, CVE-2025-66471, CVE-2026-21441, CVE-2026-97687 and CVE-2026-97689). Projects pinning older versions of these packages will get a resolver conflict when upgrading
 - Python 3.9 is no longer supported, the SDK now requires Python 3.10+ (urllib3 2.8.0 dropped 3.9, which is end-of-life). Breaking change for callers still on 3.9

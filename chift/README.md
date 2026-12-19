@@ -43,6 +43,8 @@ make fmt
 } 
 ```
 
+After generating, check that no existing export was renamed (`git diff chift/openapi/openapi.py | grep "^-class"`). datamodel-codegen names inline enums `Type`, `Type1`, `Type2`... in the order it meets them, so a new inline enum can take the name of an existing one and break callers. Rename the new enum instead: `Type` is the cube enum (`cube`, `view`), `JournalRegulatoryTransmissionType` and `ObjectFieldType` are the renamed ones, and `tests/test_openapi_names.py` checks it.
+
 Then, those models are mapped to the one used in the python SDK in ```models.py```
 
 
