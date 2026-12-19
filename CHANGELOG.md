@@ -6,6 +6,7 @@
 - pos: closure operation `type` is now the `ClosureOperationType` enum (`withdrawal`, `exceptional_withdrawal`, `deposit`, `adjustment`) instead of a free string. Breaking change for callers comparing it to a string: compare to `ClosureOperationType.withdrawal` or to `.value`
 - invoicing: add `credited_invoice_id` on invoices, the invoice a credit note credits
 - accounting: add `regulatory_transmissions` on journals (e.g. Veri*Factu)
+- openapi: `Type` stays the cube enum (`cube`, `view`); the new inline enums are named `JournalRegulatoryTransmissionType` and `ObjectFieldType`
 - syncs: regenerate the models of the consumer sync objects, issues, mappings and execution logs/transactions endpoints (`SyncIssue`, `ObjectItem`, `ObjectKindItem` and new action/issue models)
 
 ## 0.7.0 - 2026-12-07

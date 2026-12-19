@@ -2831,7 +2831,7 @@ class JournalItemMonoAnalyticPlan(BaseModel):
     )
 
 
-class Type(Enum):
+class JournalRegulatoryTransmissionType(Enum):
     e_invoicing = "e_invoicing"
     tax_reporting = "tax_reporting"
 
@@ -3487,7 +3487,7 @@ class ObjectEventItem(BaseModel):
     )
 
 
-class Type1(Enum):
+class ObjectFieldType(Enum):
     text = "text"
     date = "date"
     datetime = "datetime"
@@ -3500,7 +3500,7 @@ class ObjectField(BaseModel):
         extra="allow",
     )
     key: str = Field(..., description="Its key in an object's `fields`.", title="Key")
-    type: Type1 = Field(..., description="What its values are.", title="Type")
+    type: ObjectFieldType = Field(..., description="What its values are.", title="Type")
 
 
 class ObjectItem(BaseModel):
@@ -4797,7 +4797,7 @@ class ProductStatus(Enum):
     published = "published"
 
 
-class Type2(Enum):
+class Type(Enum):
     cube = "cube"
     view = "view"
 
@@ -9011,7 +9011,7 @@ class JournalRegulatoryTransmission(BaseModel):
     model_config = ConfigDict(
         extra="allow",
     )
-    type: Type = Field(
+    type: JournalRegulatoryTransmissionType = Field(
         ...,
         description="e_invoicing: the structured invoice is delivered to the customer through a network (e.g. a French approved platform, Peppol, SdI, KSeF). tax_reporting: data about the invoice is sent to the tax authority only (e.g. Veri*Factu / SII, myDATA, French e-reporting).",
         title="Type",
@@ -10851,7 +10851,7 @@ class PublicCubeMetaCube(BaseModel):
         extra="allow",
     )
     name: str = Field(..., title="Name")
-    type: Optional[Type2] = Field(None, title="Type")
+    type: Optional[Type] = Field(None, title="Type")
     title: Optional[str] = Field(None, title="Title")
     description: Optional[str] = Field(None, title="Description")
     connectedComponent: Optional[int] = Field(None, title="Connectedcomponent")
