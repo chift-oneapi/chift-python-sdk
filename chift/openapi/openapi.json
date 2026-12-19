@@ -2783,6 +2783,219 @@
         }
       }
     },
+    "/syncs/{syncid}/flows/{flowid}/executions/{executionid}/logs": {
+      "get": {
+        "tags": [
+          "Syncs"
+        ],
+        "summary": "Get the logs of an execution",
+        "description": "Returns what the flow logged during one consumer's execution, oldest first. `executionid` is a consumer's execution, as returned by the executions routes.",
+        "operationId": "syncs_get_execution_logs",
+        "parameters": [
+          {
+            "name": "syncid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Syncid"
+            }
+          },
+          {
+            "name": "flowid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Flowid"
+            }
+          },
+          {
+            "name": "executionid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Executionid"
+            }
+          },
+          {
+            "name": "level",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/LogType",
+              "description": "Lowest level returned: `ERROR` returns errors only, `DEBUG` every line.",
+              "default": "INFO"
+            },
+            "description": "Lowest level returned: `ERROR` returns errors only, `DEBUG` every line."
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1,
+              "title": "Page"
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 500,
+              "minimum": 1,
+              "default": 50,
+              "title": "Size"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChiftPage_ExecutionLogItem_"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "message": "The sync, flow or execution does not exist",
+                  "status": "error"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ChiftError"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/syncs/{syncid}/flows/{flowid}/executions/{executionid}/transactions": {
+      "get": {
+        "tags": [
+          "Syncs"
+        ],
+        "summary": "Get the API transactions of an execution",
+        "description": "Returns the unified API calls made during one consumer's execution, oldest first. `executionid` is a consumer's execution, as returned by the executions routes.",
+        "operationId": "syncs_get_execution_transactions",
+        "parameters": [
+          {
+            "name": "syncid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Syncid"
+            }
+          },
+          {
+            "name": "flowid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Flowid"
+            }
+          },
+          {
+            "name": "executionid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Executionid"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1,
+              "title": "Page"
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 500,
+              "minimum": 1,
+              "default": 50,
+              "title": "Size"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChiftPage_ExecutionTransactionItem_"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "message": "The sync, flow or execution does not exist",
+                  "status": "error"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ChiftError"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/consumers/{consumer_id}/syncs": {
       "post": {
         "tags": [
@@ -3350,7 +3563,7 @@
         "tags": [
           "Syncs"
         ],
-        "summary": "Capabilities of an agentic sync, and which your consumers are offered",
+        "summary": "Get sync capabilities",
         "description": "Lists what the sync can do and whether your account offers it to its consumers. Whether a capability is available depends on each consumer's connections, so it is not reported here: read it from the consumer's capabilities.",
         "operationId": "agentic_syncs_get_sync_capabilities",
         "parameters": [
@@ -3424,7 +3637,7 @@
         "tags": [
           "Syncs"
         ],
-        "summary": "Choose which capabilities your consumers are offered",
+        "summary": "Update sync capabilities",
         "description": "Turns capabilities on or off for all your consumers and sets the mode preselected where a consumer can choose. A capability that is off is absent for your consumers and stops running for them; turned on again, it runs again for the consumers who had selected it. Selections, mapping values and answers are never deleted.",
         "operationId": "agentic_syncs_update_sync_capabilities",
         "parameters": [
@@ -3542,7 +3755,7 @@
         "tags": [
           "Syncs"
         ],
-        "summary": "Integrations a consumer can connect to an agentic sync",
+        "summary": "Get sync integrations",
         "description": "For each vertical of the sync, the integrations active on your account.",
         "operationId": "agentic_syncs_get_sync_integrations",
         "parameters": [
@@ -3618,7 +3831,7 @@
         "tags": [
           "Syncs"
         ],
-        "summary": "When your consumers can run an agentic sync",
+        "summary": "Get sync triggers",
         "description": "The crons your consumers choose from, the default first. A sync can always be started by hand.",
         "operationId": "agentic_syncs_get_sync_triggers",
         "parameters": [
@@ -3674,7 +3887,7 @@
         "tags": [
           "Syncs"
         ],
-        "summary": "Choose when your consumers can run an agentic sync",
+        "summary": "Update sync triggers",
         "description": "Replaces the crons your consumers choose from; the first is the default. A consumer whose cron is no longer offered runs on the default one, or by hand only when none is left.",
         "operationId": "agentic_syncs_update_sync_triggers",
         "parameters": [
@@ -3742,7 +3955,7 @@
         "tags": [
           "Syncs"
         ],
-        "summary": "A consumer's setup of an agentic sync",
+        "summary": "Get consumer capabilities",
         "description": "What the consumer can choose, what runs, which mappings and questions that needs, and what still stops the sync from being enabled. Capabilities your account does not offer are absent.",
         "operationId": "agentic_syncs_get_consumer_capabilities",
         "parameters": [
@@ -3836,7 +4049,7 @@
         "tags": [
           "Syncs"
         ],
-        "summary": "Choose a consumer's capabilities and modes",
+        "summary": "Update consumer capabilities",
         "description": "Replaces the consumer's choice of main capabilities and modes, and answers the questions given in `answers`. Whatever they need is turned on automatically. Answers with the resulting setup and what changed. The values of mappings no longer needed are kept. Send `preflight: true` to get that answer without saving anything.",
         "operationId": "agentic_syncs_update_consumer_capabilities",
         "parameters": [
@@ -3986,7 +4199,7 @@
         "tags": [
           "Syncs"
         ],
-        "summary": "Enable an agentic sync for a consumer",
+        "summary": "Enable an agentic sync",
         "description": "Enables the sync once the consumer's setup is complete, as `POST \u2026/flows/{flowid}/enable` does, without the id of its one flow.",
         "operationId": "agentic_syncs_enable_consumer_sync",
         "parameters": [
@@ -4093,7 +4306,7 @@
         "tags": [
           "Syncs"
         ],
-        "summary": "Disable an agentic sync for a consumer",
+        "summary": "Disable an agentic sync",
         "description": "Stops the sync for the consumer until it is enabled again, keeping its setup and connections, as `POST \u2026/flows/{flowid}/disable` does, without the id of its one flow.",
         "operationId": "agentic_syncs_disable_consumer_sync",
         "parameters": [
@@ -4164,7 +4377,7 @@
         "tags": [
           "Syncs"
         ],
-        "summary": "Where a consumer stands in setting up an agentic sync",
+        "summary": "Get consumer setup progress",
         "description": "A status per step of the setup (connections, capabilities, questions, mappings, preview, live) and the step to send the consumer to. A step after one not complete is locked.",
         "operationId": "agentic_syncs_get_consumer_journey",
         "parameters": [
@@ -4260,7 +4473,7 @@
         "tags": [
           "Syncs"
         ],
-        "summary": "Questions a consumer's capabilities ask, with their answers",
+        "summary": "Get consumer questions",
         "description": "The questions of the capabilities that run for this consumer, rendered as settings, with the current answers.",
         "operationId": "agentic_syncs_get_consumer_questions",
         "parameters": [
@@ -4354,7 +4567,7 @@
         "tags": [
           "Syncs"
         ],
-        "summary": "Answer a consumer's questions",
+        "summary": "Update consumer questions",
         "description": "Stores the answers given and leaves the others as they are. A question no running capability asks, or an answer of the wrong type, is refused.",
         "operationId": "agentic_syncs_update_consumer_questions",
         "parameters": [
@@ -4474,7 +4687,7 @@
         "tags": [
           "Syncs"
         ],
-        "summary": "When a consumer's sync runs",
+        "summary": "Get consumer triggers",
         "description": "The crons the account offers, and the one the sync runs on for this consumer.",
         "operationId": "agentic_syncs_get_consumer_triggers",
         "parameters": [
@@ -4550,7 +4763,7 @@
         "tags": [
           "Syncs"
         ],
-        "summary": "Choose when a consumer's sync runs",
+        "summary": "Update consumer triggers",
         "description": "Sets the cron the sync runs on for this consumer, one of those the account offers.",
         "operationId": "agentic_syncs_update_consumer_triggers",
         "parameters": [
@@ -4642,7 +4855,7 @@
         "tags": [
           "Syncs"
         ],
-        "summary": "The mappings a consumer's sync needs",
+        "summary": "Get consumer mappings",
         "description": "Every mapping the capabilities and modes running for this consumer need, with whether it is complete and whether it can stay hidden. Reads no connection: open a mapping to see its rows.",
         "operationId": "agentic_syncs_get_consumer_mappings",
         "parameters": [
@@ -4731,6 +4944,91 @@
             }
           }
         }
+      },
+      "patch": {
+        "tags": [
+          "Syncs"
+        ],
+        "summary": "Update consumer mappings",
+        "description": "Writes the consumer's answers at once, as the consumer's values: a value is theirs, a proposal waiting for confirmation included; a null value forgets the row (a proposal rejected, a value cleared, a hidden row shown again); `hidden` hides it. A row not answered keeps what it holds. Refused (422) when a table maps a target once and two rows would point at it, or when a table that cannot hide rows is asked to.",
+        "operationId": "agentic_syncs_answer_consumer_mappings",
+        "parameters": [
+          {
+            "name": "consumer_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Consumer Id"
+            }
+          },
+          {
+            "name": "syncid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Syncid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MappingAnswers"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Sync not found": {
+                    "value": {
+                      "message": "The sync does not exist",
+                      "status": "error"
+                    }
+                  },
+                  "Not configured": {
+                    "value": {
+                      "message": "The consumer is not configured for this sync",
+                      "status": "error"
+                    }
+                  },
+                  "Mapping not needed": {
+                    "value": {
+                      "message": "The consumer's sync does not need the mapping '{key}'",
+                      "status": "error"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ChiftError"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
       }
     },
     "/consumers/{consumer_id}/syncs/{syncid}/mappings/{mapping_key}": {
@@ -4738,7 +5036,7 @@
         "tags": [
           "Syncs"
         ],
-        "summary": "One mapping of a consumer: its rows, values and candidates",
+        "summary": "Get one consumer mapping",
         "description": "The mapping's rows with their values, and one page of what a row may point at. Rows are what the source lists (or the fixed rows in use), then the keys an execution or a preview met without a value. Candidates are read from the consumer's connection: `refresh` reads them again, not from the connector's cache. The mapping's autofill rules run first, so a row they can fill has a value. Edit the values with `PATCH /consumers/{consumer_id}/syncs/{syncid}/mappings`.",
         "operationId": "agentic_syncs_get_consumer_mapping",
         "parameters": [
@@ -4955,12 +5253,105 @@
         }
       }
     },
+    "/consumers/{consumer_id}/syncs/{syncid}/mappings/{mapping_key}/link": {
+      "get": {
+        "tags": [
+          "Syncs"
+        ],
+        "summary": "Get consumer mapping link",
+        "description": "A link to the mapping on Chift's platform, to send the consumer to, as an issue's `fix_mapping` gives with `platform=true`. It carries their token, valid 30 minutes.",
+        "operationId": "agentic_syncs_get_consumer_mapping_link",
+        "parameters": [
+          {
+            "name": "consumer_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Consumer Id"
+            }
+          },
+          {
+            "name": "syncid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Syncid"
+            }
+          },
+          {
+            "name": "mapping_key",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Mapping Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformLink"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Sync not found": {
+                    "value": {
+                      "message": "The sync does not exist",
+                      "status": "error"
+                    }
+                  },
+                  "Not configured": {
+                    "value": {
+                      "message": "The consumer is not configured for this sync",
+                      "status": "error"
+                    }
+                  },
+                  "Mapping not needed": {
+                    "value": {
+                      "message": "The consumer's sync does not need the mapping '{key}'",
+                      "status": "error"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ChiftError"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/consumers/{consumer_id}/syncs/{syncid}/previews": {
       "post": {
         "tags": [
           "Syncs"
         ],
-        "summary": "Preview what a consumer's sync would create",
+        "summary": "Start a sync preview",
         "description": "Queues an execution that writes nothing and records every object it would create (suppliers, invoices, payments\u2026), linked to what they need, and what would fail. Each capability the consumer chose books at most `limit` objects changed in the last 14 days, unless dates are given. Read it with `GET \u2026/previews/{preview_id}`. Refused with a 409 while another preview of the consumer is pending.",
         "operationId": "agentic_syncs_start_preview",
         "parameters": [
@@ -5077,7 +5468,7 @@
         "tags": [
           "Syncs"
         ],
-        "summary": "A consumer's recent previews",
+        "summary": "Get sync previews",
         "description": "One page of the consumer's previews, the latest first: `size=1` gives the latest.",
         "operationId": "agentic_syncs_get_previews",
         "parameters": [
@@ -5196,8 +5587,8 @@
         "tags": [
           "Syncs"
         ],
-        "summary": "One preview: where it stands, what it would create and what would fail",
-        "description": "What would fail is grouped by cause; a missing mapping, by mapping, with the rows to fill. `refill_suggested` says mappings are missing: fill them (`POST \u2026/ai-fill`), then preview again.",
+        "summary": "Get one sync preview",
+        "description": "What would fail is grouped by cause; a missing mapping, by mapping, with the rows to fill. `refill_suggested` says mappings are missing: fill them, then preview again.",
         "operationId": "agentic_syncs_get_preview",
         "parameters": [
           {
@@ -5308,7 +5699,7 @@
         "tags": [
           "Syncs"
         ],
-        "summary": "The objects a preview would create",
+        "summary": "Get sync preview objects",
         "description": "One page of them, in the order they would be created, filtered by kind, payload values, capability or source object.",
         "operationId": "agentic_syncs_get_preview_objects",
         "parameters": [
@@ -5513,13 +5904,113 @@
         }
       }
     },
+    "/consumers/{consumer_id}/syncs/{syncid}/objects": {
+      "get": {
+        "tags": [
+          "Syncs"
+        ],
+        "summary": "Get sync object kinds",
+        "description": "Each kind with its fields, its statuses and what its objects can be filtered by (`date_field`, `periods`, `parent`). Empty for a legacy sync not read as objects yet.",
+        "operationId": "agentic_syncs_get_object_kinds",
+        "parameters": [
+          {
+            "name": "consumer_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Consumer Id"
+            }
+          },
+          {
+            "name": "syncid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Syncid"
+            }
+          },
+          {
+            "name": "language",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "ISO 639-1 code of the language of the texts (en, fr, nl, de, es; any case), falling back to English. Without it, translation keys.",
+              "title": "Language"
+            },
+            "description": "ISO 639-1 code of the language of the texts (en, fr, nl, de, es; any case), falling back to English. Without it, translation keys."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ObjectKindDescription"
+                  },
+                  "title": "Response Agentic Syncs Get Object Kinds"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Sync not found": {
+                    "value": {
+                      "message": "The sync does not exist",
+                      "status": "error"
+                    }
+                  },
+                  "Not configured": {
+                    "value": {
+                      "message": "The consumer is not configured for this sync",
+                      "status": "error"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ChiftError"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/consumers/{consumer_id}/syncs/{syncid}/objects/{kind}": {
       "get": {
         "tags": [
           "Syncs"
         ],
-        "summary": "The objects of one type a consumer's sync handled",
-        "description": "One page of them, the latest changed first. `kind` is the object's type, e.g. `supplier_invoice`; read one with `GET \u2026/objects/{kind}/{object_id}`.",
+        "summary": "Get sync objects",
+        "description": "One page of them, the latest changed first. Read one of an agentic sync with `GET \u2026/objects/{kind}/{object_id}`.",
         "operationId": "agentic_syncs_get_objects",
         "parameters": [
           {
@@ -5582,10 +6073,67 @@
                   "type": "null"
                 }
               ],
-              "description": "Only the objects whose source or target id contains it.",
+              "description": "Only the objects whose ids or numbers contain it.",
               "title": "Search"
             },
-            "description": "Only the objects whose source or target id contains it."
+            "description": "Only the objects whose ids or numbers contain it."
+          },
+          {
+            "name": "date_from",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Only the objects dated this day or later: by the kind's `date_field`, else when the sync first saw them.",
+              "title": "Date From"
+            },
+            "description": "Only the objects dated this day or later: by the kind's `date_field`, else when the sync first saw them."
+          },
+          {
+            "name": "date_to",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Only the objects dated this day or earlier: by the kind's `date_field`, else when the sync first saw them.",
+              "title": "Date To"
+            },
+            "description": "Only the objects dated this day or earlier: by the kind's `date_field`, else when the sync first saw them."
+          },
+          {
+            "name": "parent_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Only the objects belonging to this object of the kind's `parent`, e.g. a POS day's orders.",
+              "title": "Parent Id"
+            },
+            "description": "Only the objects belonging to this object of the kind's `parent`, e.g. a POS day's orders."
           },
           {
             "name": "page",
@@ -5609,6 +6157,24 @@
               "default": 50,
               "title": "Size"
             }
+          },
+          {
+            "name": "language",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "ISO 639-1 code of the language of the texts (en, fr, nl, de, es; any case), falling back to English. Without it, translation keys.",
+              "title": "Language"
+            },
+            "description": "ISO 639-1 code of the language of the texts (en, fr, nl, de, es; any case), falling back to English. Without it, translation keys."
           }
         ],
         "responses": {
@@ -5665,13 +6231,424 @@
         }
       }
     },
+    "/consumers/{consumer_id}/syncs/{syncid}/objects/{kind}/counts": {
+      "get": {
+        "tags": [
+          "Syncs"
+        ],
+        "summary": "Get sync object counts",
+        "description": "How many objects of one kind the sync handled, in total and by status.",
+        "operationId": "agentic_syncs_get_object_counts",
+        "parameters": [
+          {
+            "name": "consumer_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Consumer Id"
+            }
+          },
+          {
+            "name": "syncid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Syncid"
+            }
+          },
+          {
+            "name": "kind",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Kind"
+            }
+          },
+          {
+            "name": "search",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Only the objects whose ids or numbers contain it.",
+              "title": "Search"
+            },
+            "description": "Only the objects whose ids or numbers contain it."
+          },
+          {
+            "name": "date_from",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Only the objects dated this day or later: by the kind's `date_field`, else when the sync first saw them.",
+              "title": "Date From"
+            },
+            "description": "Only the objects dated this day or later: by the kind's `date_field`, else when the sync first saw them."
+          },
+          {
+            "name": "date_to",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Only the objects dated this day or earlier: by the kind's `date_field`, else when the sync first saw them.",
+              "title": "Date To"
+            },
+            "description": "Only the objects dated this day or earlier: by the kind's `date_field`, else when the sync first saw them."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ObjectCounts"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Sync not found": {
+                    "value": {
+                      "message": "The sync does not exist",
+                      "status": "error"
+                    }
+                  },
+                  "Not configured": {
+                    "value": {
+                      "message": "The consumer is not configured for this sync",
+                      "status": "error"
+                    }
+                  },
+                  "Object not found": {
+                    "value": {
+                      "message": "The object does not exist",
+                      "status": "error"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ChiftError"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/consumers/{consumer_id}/syncs/{syncid}/objects/{kind}/periods": {
+      "get": {
+        "tags": [
+          "Syncs"
+        ],
+        "summary": "Get sync object periods",
+        "description": "The latest first, each with how many objects it holds and the entries they were booked as. Its `status` is `failed` while an open issue names it. Only for a kind with `periods`, which only legacy syncs have.",
+        "operationId": "agentic_syncs_get_object_periods",
+        "parameters": [
+          {
+            "name": "consumer_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Consumer Id"
+            }
+          },
+          {
+            "name": "syncid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Syncid"
+            }
+          },
+          {
+            "name": "kind",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Kind"
+            }
+          },
+          {
+            "name": "date_from",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Only the objects dated this day or later: by the kind's `date_field`, else when the sync first saw them.",
+              "title": "Date From"
+            },
+            "description": "Only the objects dated this day or later: by the kind's `date_field`, else when the sync first saw them."
+          },
+          {
+            "name": "date_to",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Only the objects dated this day or earlier: by the kind's `date_field`, else when the sync first saw them.",
+              "title": "Date To"
+            },
+            "description": "Only the objects dated this day or earlier: by the kind's `date_field`, else when the sync first saw them."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ObjectPeriod"
+                  },
+                  "title": "Response Agentic Syncs Get Object Periods"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Sync not found": {
+                    "value": {
+                      "message": "The sync does not exist",
+                      "status": "error"
+                    }
+                  },
+                  "Not configured": {
+                    "value": {
+                      "message": "The consumer is not configured for this sync",
+                      "status": "error"
+                    }
+                  },
+                  "Object not found": {
+                    "value": {
+                      "message": "The object does not exist",
+                      "status": "error"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ChiftError"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/consumers/{consumer_id}/syncs/{syncid}/objects/{kind}/actions/execute": {
+      "post": {
+        "tags": [
+          "Syncs"
+        ],
+        "summary": "Run a legacy sync kind action",
+        "description": "`action` is the `key` of one of the kind's `actions` (`GET \u2026/objects`). `mark_synced` records objects that failed as booked by hand, by their `source_ids`, as they have no row. `reset` forgets every object of the kind. The flow reads the result at its next execution. An action on one object's row runs on the object (`\u2026/objects/{kind}/{object_id}/actions/execute`).",
+        "operationId": "agentic_syncs_apply_kind_action",
+        "parameters": [
+          {
+            "name": "consumer_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Consumer Id"
+            }
+          },
+          {
+            "name": "syncid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Syncid"
+            }
+          },
+          {
+            "name": "kind",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Kind"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LegacyActionRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ActionResult"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Sync not found": {
+                    "value": {
+                      "message": "The sync does not exist",
+                      "status": "error"
+                    }
+                  },
+                  "Not configured": {
+                    "value": {
+                      "message": "The consumer is not configured for this sync",
+                      "status": "error"
+                    }
+                  },
+                  "Object not found": {
+                    "value": {
+                      "message": "The object does not exist",
+                      "status": "error"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ChiftError"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Not available": {
+                    "value": {
+                      "message": "The action never_retry is not available now",
+                      "status": "error"
+                    }
+                  },
+                  "Execution running": {
+                    "value": {
+                      "message": "An execution of this flow is already running for this consumer",
+                      "status": "error"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ChiftError"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/consumers/{consumer_id}/syncs/{syncid}/objects/{kind}/{object_id}": {
       "get": {
         "tags": [
           "Syncs"
         ],
-        "summary": "What a consumer's sync did to one object",
-        "description": "Its state, what happened to it (each step with its execution), the objects it needed and those that needed it, and the open issues holding it up. `kind` is the object's type, e.g. `supplier_invoice`.",
+        "summary": "Get one sync object",
+        "description": "Its state, what happened to it (each step with its execution), the objects it needed and those that needed it, and the open issues holding it up.",
         "operationId": "agentic_syncs_get_object",
         "parameters": [
           {
@@ -5772,6 +6749,800 @@
               }
             },
             "description": "Not Found"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/consumers/{consumer_id}/syncs/{syncid}/objects/{kind}/{object_id}/actions/execute": {
+      "post": {
+        "tags": [
+          "Syncs"
+        ],
+        "summary": "Run a sync object action",
+        "description": "`action` is the `key` of one of the object's `actions`. `retry` books it now. `mark_synced` records that it was booked by hand. `never_retry` gives up on it, with an optional `reason` (and a `note` for `other`). `book_again` books a booked object a second time. An action that runs an execution returns its `chainexecution_id`.",
+        "operationId": "agentic_syncs_apply_object_action",
+        "parameters": [
+          {
+            "name": "consumer_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Consumer Id"
+            }
+          },
+          {
+            "name": "syncid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Syncid"
+            }
+          },
+          {
+            "name": "kind",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Kind"
+            }
+          },
+          {
+            "name": "object_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Object Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ObjectActionRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ActionResult"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Sync not found": {
+                    "value": {
+                      "message": "The sync does not exist",
+                      "status": "error"
+                    }
+                  },
+                  "Not configured": {
+                    "value": {
+                      "message": "The consumer is not configured for this sync",
+                      "status": "error"
+                    }
+                  },
+                  "Object not found": {
+                    "value": {
+                      "message": "The object does not exist",
+                      "status": "error"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ChiftError"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Not available": {
+                    "value": {
+                      "message": "The action never_retry is not available now",
+                      "status": "error"
+                    }
+                  },
+                  "Execution running": {
+                    "value": {
+                      "message": "An execution of this flow is already running for this consumer",
+                      "status": "error"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ChiftError"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/consumers/{consumer_id}/syncs/{syncid}/issues": {
+      "get": {
+        "tags": [
+          "Syncs"
+        ],
+        "summary": "Get sync issues",
+        "description": "One page of them, the latest seen first, each with what can be done about it. On a legacy sync, they include the consumer's connection issues, and each names the objects and periods it is about.",
+        "operationId": "agentic_syncs_get_issues",
+        "parameters": [
+          {
+            "name": "consumer_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Consumer Id"
+            }
+          },
+          {
+            "name": "syncid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Syncid"
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "open",
+                    "waiting",
+                    "resolved",
+                    "ignored"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Only the issues in this status: `open` includes the `waiting` ones.",
+              "title": "Status"
+            },
+            "description": "Only the issues in this status: `open` includes the `waiting` ones."
+          },
+          {
+            "name": "execution_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Only the issues this execution raised: the id `Run a flow now` returns, or the consumer's own execution from `Get executions for a sync`.",
+              "title": "Execution Id"
+            },
+            "description": "Only the issues this execution raised: the id `Run a flow now` returns, or the consumer's own execution from `Get executions for a sync`."
+          },
+          {
+            "name": "level",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/IssueLevel"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Only the issues of this level.",
+              "title": "Level"
+            },
+            "description": "Only the issues of this level."
+          },
+          {
+            "name": "connection_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Only the issues raised on this connection.",
+              "title": "Connection Id"
+            },
+            "description": "Only the issues raised on this connection."
+          },
+          {
+            "name": "error_code",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Only the issues of this error code.",
+              "examples": [
+                "ERROR_SYNC_MISSING_MAPPING_VALUE"
+              ],
+              "title": "Error Code"
+            },
+            "description": "Only the issues of this error code."
+          },
+          {
+            "name": "date_from",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Only the issues last seen this day or later.",
+              "title": "Date From"
+            },
+            "description": "Only the issues last seen this day or later."
+          },
+          {
+            "name": "date_to",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Only the issues last seen this day or earlier.",
+              "title": "Date To"
+            },
+            "description": "Only the issues last seen this day or earlier."
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1,
+              "title": "Page"
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 500,
+              "minimum": 1,
+              "default": 50,
+              "title": "Size"
+            }
+          },
+          {
+            "name": "language",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "ISO 639-1 code of the language of the texts (en, fr, nl, de, es; any case), falling back to English. Without it, translation keys.",
+              "title": "Language"
+            },
+            "description": "ISO 639-1 code of the language of the texts (en, fr, nl, de, es; any case), falling back to English. Without it, translation keys."
+          },
+          {
+            "name": "platform",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "description": "Adds to each action done on Chift's platform (`runs_here` false) the `url` of its page there, to send the consumer to: reconnect, fill the mapping, choose a mode.",
+              "default": false,
+              "title": "Platform"
+            },
+            "description": "Adds to each action done on Chift's platform (`runs_here` false) the `url` of its page there, to send the consumer to: reconnect, fill the mapping, choose a mode."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChiftPage_SyncIssue_"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Sync not found": {
+                    "value": {
+                      "message": "The sync does not exist",
+                      "status": "error"
+                    }
+                  },
+                  "Not configured": {
+                    "value": {
+                      "message": "The consumer is not configured for this sync",
+                      "status": "error"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ChiftError"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/consumers/{consumer_id}/syncs/{syncid}/issues/{issue_id}": {
+      "get": {
+        "tags": [
+          "Syncs"
+        ],
+        "summary": "Get one sync issue",
+        "description": "What happened, how many objects of each kind it holds up, and what can be done about it.",
+        "operationId": "agentic_syncs_get_issue",
+        "parameters": [
+          {
+            "name": "consumer_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Consumer Id"
+            }
+          },
+          {
+            "name": "syncid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Syncid"
+            }
+          },
+          {
+            "name": "issue_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Issue Id"
+            }
+          },
+          {
+            "name": "language",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "ISO 639-1 code of the language of the texts (en, fr, nl, de, es; any case), falling back to English. Without it, translation keys.",
+              "title": "Language"
+            },
+            "description": "ISO 639-1 code of the language of the texts (en, fr, nl, de, es; any case), falling back to English. Without it, translation keys."
+          },
+          {
+            "name": "platform",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "description": "Adds to each action done on Chift's platform (`runs_here` false) the `url` of its page there, to send the consumer to: reconnect, fill the mapping, choose a mode.",
+              "default": false,
+              "title": "Platform"
+            },
+            "description": "Adds to each action done on Chift's platform (`runs_here` false) the `url` of its page there, to send the consumer to: reconnect, fill the mapping, choose a mode."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SyncIssueDetail"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Sync not found": {
+                    "value": {
+                      "message": "The sync does not exist",
+                      "status": "error"
+                    }
+                  },
+                  "Not configured": {
+                    "value": {
+                      "message": "The consumer is not configured for this sync",
+                      "status": "error"
+                    }
+                  },
+                  "Issue not found": {
+                    "value": {
+                      "message": "The issue does not exist",
+                      "status": "error"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ChiftError"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/consumers/{consumer_id}/syncs/{syncid}/issues/{issue_id}/objects": {
+      "get": {
+        "tags": [
+          "Syncs"
+        ],
+        "summary": "Get sync issue objects",
+        "description": "One page of them, every kind at once, each with its `kind`.",
+        "operationId": "agentic_syncs_get_issue_objects",
+        "parameters": [
+          {
+            "name": "consumer_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Consumer Id"
+            }
+          },
+          {
+            "name": "syncid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Syncid"
+            }
+          },
+          {
+            "name": "issue_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Issue Id"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1,
+              "title": "Page"
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 500,
+              "minimum": 1,
+              "default": 50,
+              "title": "Size"
+            }
+          },
+          {
+            "name": "language",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "ISO 639-1 code of the language of the texts (en, fr, nl, de, es; any case), falling back to English. Without it, translation keys.",
+              "title": "Language"
+            },
+            "description": "ISO 639-1 code of the language of the texts (en, fr, nl, de, es; any case), falling back to English. Without it, translation keys."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChiftPage_ObjectItem_"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Sync not found": {
+                    "value": {
+                      "message": "The sync does not exist",
+                      "status": "error"
+                    }
+                  },
+                  "Not configured": {
+                    "value": {
+                      "message": "The consumer is not configured for this sync",
+                      "status": "error"
+                    }
+                  },
+                  "Issue not found": {
+                    "value": {
+                      "message": "The issue does not exist",
+                      "status": "error"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ChiftError"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/consumers/{consumer_id}/syncs/{syncid}/issues/{issue_id}/actions/execute": {
+      "post": {
+        "tags": [
+          "Syncs"
+        ],
+        "summary": "Run a sync issue action",
+        "description": "`action` is the `key` of one of the issue's `actions` whose `runs_here` is true. `retry` books the objects the issue holds up, in one execution, or runs the sync when it holds none. `never_retry` gives up on them, with an optional `reason` (and a `note` for `other`), and closes the issue.",
+        "operationId": "agentic_syncs_apply_issue_action",
+        "parameters": [
+          {
+            "name": "consumer_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Consumer Id"
+            }
+          },
+          {
+            "name": "syncid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Syncid"
+            }
+          },
+          {
+            "name": "issue_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Issue Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IssueActionRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ActionResult"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Sync not found": {
+                    "value": {
+                      "message": "The sync does not exist",
+                      "status": "error"
+                    }
+                  },
+                  "Not configured": {
+                    "value": {
+                      "message": "The consumer is not configured for this sync",
+                      "status": "error"
+                    }
+                  },
+                  "Issue not found": {
+                    "value": {
+                      "message": "The issue does not exist",
+                      "status": "error"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ChiftError"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Not available": {
+                    "value": {
+                      "message": "The action never_retry is not available now",
+                      "status": "error"
+                    }
+                  },
+                  "Execution running": {
+                    "value": {
+                      "message": "An execution of this flow is already running for this consumer",
+                      "status": "error"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ChiftError"
+                }
+              }
+            },
+            "description": "Conflict"
           },
           "422": {
             "description": "Validation Error",
@@ -16526,7 +18297,7 @@
           "Products"
         ],
         "summary": "Get Modifiers",
-        "description": "Returns the list of product modifiers (add-ons or customization options) available in the POS system.",
+        "description": "Returns the modifier groups set up in the POS system, such as \"Toppings\", with their options and prices. The options chosen in a sale are on the lines of its order.",
         "operationId": "pos_get_modifiers",
         "security": [
           {
@@ -16683,7 +18454,7 @@
           "Orders"
         ],
         "summary": "Get orders",
-        "description": "Returns the list of orders placed in the POS system, optionally filtered by date range or location.",
+        "description": "Returns the list of orders placed in the POS system, optionally filtered by date range or location. The total of each order line already includes its modifiers.",
         "operationId": "pos_get_orders",
         "security": [
           {
@@ -16929,7 +18700,7 @@
           "Orders"
         ],
         "summary": "Get one order",
-        "description": "Returns a specific order from the POS system by its unique identifier.",
+        "description": "Returns a specific order from the POS system by its unique identifier. The total of each order line already includes its modifiers.",
         "operationId": "pos_get_order",
         "security": [
           {
@@ -30874,6 +32645,124 @@
         ],
         "title": "AccountingVatCode"
       },
+      "ActionItem": {
+        "properties": {
+          "key": {
+            "type": "string",
+            "title": "Key",
+            "description": "What to post to `\u2026/actions/execute`.",
+            "examples": [
+              "retry"
+            ]
+          },
+          "title": {
+            "type": "string",
+            "title": "Title",
+            "description": "Name to show, in the requested language; its translation key without one.",
+            "examples": [
+              "Retry now"
+            ]
+          },
+          "description": {
+            "type": "string",
+            "title": "Description",
+            "description": "What will happen, with the numbers it applies to."
+          },
+          "runs_here": {
+            "type": "boolean",
+            "title": "Runs Here",
+            "description": "False: done through another route (`fix_mapping`: `PATCH \u2026/mappings`, `reconnect`: the connection's reconnection, `choose_mode`: `PUT \u2026/capabilities`); posting it is refused."
+          },
+          "params": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Params",
+            "description": "What the other route needs: `{mapping_key, source_key}`, `{connection_id}` or `{capability}`."
+          },
+          "confirm": {
+            "type": "boolean",
+            "title": "Confirm",
+            "description": "Ask the consumer to confirm before posting it."
+          },
+          "available": {
+            "type": "boolean",
+            "title": "Available",
+            "description": "Whether it can run now: one that cannot is shown greyed out."
+          },
+          "unavailable_reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Unavailable Reason",
+            "description": "Why it cannot run now, worded as `title` is."
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Url",
+            "description": "With `platform=true`, for an action done on Chift's platform: its page there, to send the consumer to. It carries their token, valid 30 minutes."
+          }
+        },
+        "type": "object",
+        "required": [
+          "key",
+          "title",
+          "description",
+          "runs_here",
+          "params",
+          "confirm",
+          "available",
+          "unavailable_reason"
+        ],
+        "title": "ActionItem"
+      },
+      "ActionResult": {
+        "properties": {
+          "action": {
+            "type": "string",
+            "title": "Action",
+            "description": "The action applied.",
+            "examples": [
+              "retry"
+            ]
+          },
+          "objects_count": {
+            "type": "integer",
+            "title": "Objects Count",
+            "description": "The objects it applied to."
+          },
+          "chainexecution_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Chainexecution Id",
+            "description": "The execution it queued, when it queued one: its logs say how it went."
+          }
+        },
+        "type": "object",
+        "required": [
+          "action",
+          "objects_count"
+        ],
+        "title": "ActionResult"
+      },
       "AddressItem": {
         "properties": {
           "address_type": {
@@ -33620,6 +35509,22 @@
         ],
         "title": "BankingTransactionStatus"
       },
+      "BookAgain": {
+        "properties": {
+          "action": {
+            "type": "string",
+            "const": "book_again",
+            "title": "Action",
+            "description": "Book a booked object again: a second entry in the target."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "action"
+        ],
+        "title": "BookAgain"
+      },
       "BookYear": {
         "properties": {
           "name": {
@@ -34769,6 +36674,74 @@
           "size"
         ],
         "title": "ChiftPage[EmployeeItem]"
+      },
+      "ChiftPage_ExecutionLogItem_": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/ExecutionLogItem"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "total": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Total"
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Page"
+          },
+          "size": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Size"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items",
+          "total",
+          "page",
+          "size"
+        ],
+        "title": "ChiftPage[ExecutionLogItem]"
+      },
+      "ChiftPage_ExecutionTransactionItem_": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/ExecutionTransactionItem"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "total": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Total"
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Page"
+          },
+          "size": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Size"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items",
+          "total",
+          "page",
+          "size"
+        ],
+        "title": "ChiftPage[ExecutionTransactionItem]"
       },
       "ChiftPage_ExpenseCategoryItem_": {
         "properties": {
@@ -36640,6 +38613,40 @@
         ],
         "title": "ChiftPage[SyncExecutionItem]"
       },
+      "ChiftPage_SyncIssue_": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/SyncIssue"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "total": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Total"
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Page"
+          },
+          "size": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Size"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items",
+          "total",
+          "page",
+          "size"
+        ],
+        "title": "ChiftPage[SyncIssue]"
+      },
       "ChiftPage_TaxCodeItem_": {
         "properties": {
           "items": {
@@ -37774,9 +39781,8 @@
       "ClosureOperationItem": {
         "properties": {
           "type": {
-            "type": "string",
-            "title": "Type",
-            "description": "Type of the cash movement operation",
+            "$ref": "#/components/schemas/ClosureOperationType",
+            "description": "Type of the cash movement: withdrawal, exceptional_withdrawal, deposit  or adjustment",
             "examples": [
               "withdrawal"
             ]
@@ -37793,6 +39799,16 @@
           "total"
         ],
         "title": "ClosureOperationItem"
+      },
+      "ClosureOperationType": {
+        "type": "string",
+        "enum": [
+          "withdrawal",
+          "exceptional_withdrawal",
+          "deposit",
+          "adjustment"
+        ],
+        "title": "ClosureOperationType"
       },
       "ClosurePaymentItem": {
         "properties": {
@@ -41998,6 +44014,60 @@
         ],
         "title": "ExecutionConsumerResult"
       },
+      "ExecutionLogItem": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id",
+            "description": "Log line id"
+          },
+          "created_on": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created On",
+            "description": "When the line was logged"
+          },
+          "level": {
+            "$ref": "#/components/schemas/LogType"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          },
+          "context": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Context"
+          },
+          "issue_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Issue Id",
+            "description": "The consumer issue this line raised, if any"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "created_on",
+          "level",
+          "message"
+        ],
+        "title": "ExecutionLogItem"
+      },
       "ExecutionResult": {
         "properties": {
           "column": {
@@ -42032,6 +44102,112 @@
           "type"
         ],
         "title": "ExecutionResult"
+      },
+      "ExecutionTransactionItem": {
+        "properties": {
+          "created_on": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created On",
+            "description": "Date and time when the API transaction started (UTC).",
+            "examples": [
+              "2024-05-15T12:34:56Z"
+            ]
+          },
+          "method": {
+            "$ref": "#/components/schemas/HTTPMethod",
+            "description": "HTTP method of the original request.",
+            "examples": [
+              "POST"
+            ]
+          },
+          "route": {
+            "type": "string",
+            "title": "Route",
+            "description": "Path of the original request.",
+            "examples": [
+              "/consumers/a65f95f4-7188-4866-a3ff-eb0fe17958c3/accounting/suppliers"
+            ]
+          },
+          "status_code": {
+            "type": "integer",
+            "title": "Status Code",
+            "description": "HTTP status code returned by the original request.",
+            "examples": [
+              200
+            ]
+          },
+          "created_entity_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Created Entity Id",
+            "description": "Identifier of the entity created by the request, when applicable (typically for POST).",
+            "examples": [
+              "inv_123"
+            ]
+          },
+          "id": {
+            "type": "string",
+            "title": "Id",
+            "description": "API transaction id"
+          },
+          "finished_on": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Finished On",
+            "description": "Date and time when the API transaction finished (UTC)."
+          },
+          "connection_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Connection Id"
+          },
+          "consumer_id": {
+            "type": "string",
+            "title": "Consumer Id"
+          },
+          "client_request_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Client Request Id",
+            "description": "The `x-chift-client-requestid` header sent with the request, if any."
+          }
+        },
+        "type": "object",
+        "required": [
+          "created_on",
+          "method",
+          "route",
+          "status_code",
+          "id",
+          "consumer_id"
+        ],
+        "title": "ExecutionTransactionItem"
       },
       "ExecutionType": {
         "type": "string",
@@ -45647,6 +47823,22 @@
             "examples": [
               "2026-01-15"
             ]
+          },
+          "credited_invoice_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Credited Invoice Id",
+            "description": "Technical ID of the invoice credited by this refund (credit note). Only allowed on customer and supplier refunds.",
+            "examples": [
+              "<accounting-invoice-id>"
+            ]
           }
         },
         "type": "object",
@@ -46000,6 +48192,22 @@
             "description": "Date on which the goods were delivered or the service was provided (format: YYYY-MM-DD). Used to assign the invoice and its tax to the correct period when it differs from the invoice date.",
             "examples": [
               "2026-01-15"
+            ]
+          },
+          "credited_invoice_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Credited Invoice Id",
+            "description": "Technical ID of the invoice credited by this refund (credit note). Only allowed on customer and supplier refunds.",
+            "examples": [
+              "<accounting-invoice-id>"
             ]
           }
         },
@@ -49087,6 +51295,25 @@
         ],
         "title": "InvoicingWithholdingTax"
       },
+      "IssueActionRequest": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/Retry"
+          },
+          {
+            "$ref": "#/components/schemas/NeverRetry"
+          }
+        ],
+        "title": "IssueActionRequest",
+        "description": "One of the issue's `actions` that `runs_here`.",
+        "discriminator": {
+          "propertyName": "action",
+          "mapping": {
+            "never_retry": "#/components/schemas/NeverRetry",
+            "retry": "#/components/schemas/Retry"
+          }
+        }
+      },
       "IssueEvent": {
         "properties": {
           "id": {
@@ -49533,6 +51760,21 @@
             "title": "Blocked",
             "description": "Indicates if the journal is blocked for creating entries.",
             "default": false
+          },
+          "regulatory_transmissions": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/JournalRegulatoryTransmission"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Regulatory Transmissions",
+            "description": "Journal-level setting for the regulatory transmission of invoices. Only filled in when the regulatory transmission of an invoice depends on the journal it is booked in; null otherwise."
           }
         },
         "type": "object",
@@ -50322,6 +52564,38 @@
         ],
         "title": "JournalItemMultiAnalyticPlan"
       },
+      "JournalRegulatoryTransmission": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "e_invoicing",
+              "tax_reporting"
+            ],
+            "title": "Type",
+            "description": "e_invoicing: the structured invoice is delivered to the customer through a network (e.g. a French approved platform, Peppol, SdI, KSeF). tax_reporting: data about the invoice is sent to the tax authority only (e.g. Veri*Factu / SII, myDATA, French e-reporting)."
+          },
+          "status": {
+            "$ref": "#/components/schemas/JournalTransmissionStatus",
+            "description": "unknown: the setting exists but cannot be read (e.g. missing API permission). active: invoices booked in this journal are transmitted. inactive: this journal is excluded from the transmission."
+          }
+        },
+        "type": "object",
+        "required": [
+          "type",
+          "status"
+        ],
+        "title": "JournalRegulatoryTransmission"
+      },
+      "JournalTransmissionStatus": {
+        "type": "string",
+        "enum": [
+          "unknown",
+          "active",
+          "inactive"
+        ],
+        "title": "JournalTransmissionStatus"
+      },
       "JournalType": {
         "type": "string",
         "enum": [
@@ -50505,6 +52779,54 @@
         ],
         "title": "JourneySubStep"
       },
+      "LastAction": {
+        "properties": {
+          "action": {
+            "type": "string",
+            "title": "Action",
+            "description": "The `key` of the action.",
+            "examples": [
+              "mark_synced"
+            ]
+          },
+          "by": {
+            "type": "string",
+            "title": "By",
+            "description": "Who did it: the platform's user, or the client the token was issued to."
+          },
+          "caller": {
+            "type": "string",
+            "title": "Caller",
+            "description": "What sent the request: 'client', 'platform' or 'chift'."
+          },
+          "scope": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Scope",
+            "description": "As whom: 'consumer', 'builder' or 'support'. None for a client."
+          },
+          "at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "At",
+            "description": "When."
+          }
+        },
+        "type": "object",
+        "required": [
+          "action",
+          "by",
+          "caller",
+          "at"
+        ],
+        "title": "LastAction"
+      },
       "LedgerAccountItemIn": {
         "properties": {
           "name": {
@@ -50562,6 +52884,38 @@
         },
         "type": "object",
         "title": "LedgerAccountItemUpdate"
+      },
+      "LegacyActionRequest": {
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": [
+              "mark_synced",
+              "reset"
+            ],
+            "title": "Action",
+            "description": "The `key` of one of the kind's `actions`: one the kind lacks is refused (409).",
+            "examples": [
+              "mark_synced"
+            ]
+          },
+          "source_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 100,
+            "title": "Source Ids",
+            "description": "For `mark_synced`: the objects that failed, which have no row and so no `id`, by `source_id`.",
+            "default": []
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "action"
+        ],
+        "title": "LegacyActionRequest"
       },
       "LegalEntityItem": {
         "properties": {
@@ -50674,6 +53028,16 @@
         ],
         "title": "LocalAgentStatus"
       },
+      "LogType": {
+        "type": "string",
+        "enum": [
+          "INFO",
+          "ERROR",
+          "WARNING",
+          "DEBUG"
+        ],
+        "title": "LogType"
+      },
       "LogoImage": {
         "properties": {
           "integrationid": {
@@ -50745,6 +53109,25 @@
           "consumerId"
         ],
         "title": "MCPAuthItem"
+      },
+      "MappingAnswers": {
+        "properties": {
+          "rows": {
+            "items": {
+              "$ref": "#/components/schemas/MappingRowAnswer"
+            },
+            "type": "array",
+            "minItems": 1,
+            "title": "Rows",
+            "description": "One answer per row."
+          }
+        },
+        "type": "object",
+        "required": [
+          "rows"
+        ],
+        "title": "MappingAnswers",
+        "description": "A row not answered keeps what it holds."
       },
       "MappingCandidate": {
         "properties": {
@@ -50862,6 +53245,50 @@
           "hidden"
         ],
         "title": "MappingItem"
+      },
+      "MappingRowAnswer": {
+        "properties": {
+          "mapping_key": {
+            "type": "string",
+            "title": "Mapping Key",
+            "description": "Stable key, e.g. 'spend_to_accounting.SupplierInvoices'. Send it back as is.",
+            "examples": [
+              "accounting.DefaultAccounts"
+            ]
+          },
+          "source_key": {
+            "type": "string",
+            "title": "Source Key",
+            "description": "The row answered.",
+            "examples": [
+              "616100"
+            ]
+          },
+          "value": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Value",
+            "description": "The consumer's value; resending a proposal confirms it. Null forgets the row (a proposal rejected, a value cleared, a hidden row shown again), so a fill may propose for it again."
+          },
+          "hidden": {
+            "type": "boolean",
+            "title": "Hidden",
+            "description": "Hides the row: it has no value and no fill gives it one. The table must allow it.",
+            "default": false
+          }
+        },
+        "type": "object",
+        "required": [
+          "mapping_key",
+          "source_key"
+        ],
+        "title": "MappingRowAnswer"
       },
       "MappingRowView": {
         "properties": {
@@ -51113,6 +53540,22 @@
         ],
         "title": "MappingView",
         "description": "One mapping of a consumer: its rows with their values, and what they may point at."
+      },
+      "MarkSynced": {
+        "properties": {
+          "action": {
+            "type": "string",
+            "const": "mark_synced",
+            "title": "Action",
+            "description": "It was booked by hand meanwhile: given up on, recorded as `booked_by_hand`."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "action"
+        ],
+        "title": "MarkSynced"
       },
       "MatchingIn": {
         "properties": {
@@ -51487,7 +53930,7 @@
               }
             ],
             "title": "Modifier Id",
-            "description": "Unique identifier of the modifier line item",
+            "description": "Identifier of the option in the POS",
             "examples": [
               "<pos-modifier-id>"
             ]
@@ -51510,7 +53953,7 @@
               }
             ],
             "title": "Modifier Group Id",
-            "description": "Unique identifier of the modifier group line item",
+            "description": "Identifier of the group the option belongs to, as returned by Get Modifiers",
             "examples": [
               "<pos-modifier-group-id>"
             ]
@@ -51541,7 +53984,7 @@
               }
             ],
             "title": "Unit Price",
-            "description": "Unit price (without tax) of the modifier line item",
+            "description": "Unit price of the option, without tax. It is already counted in the total of its order line.",
             "default": "0",
             "examples": [
               10
@@ -51557,7 +54000,7 @@
               }
             ],
             "title": "Total",
-            "description": "Total amount including tax of the modifier line item",
+            "description": "Price of the option, tax included. It is already counted in the total of its order line. 0 when the POS does not give the option's price.",
             "default": "0",
             "examples": [
               11
@@ -51707,6 +54150,105 @@
         ],
         "title": "MultipleMatchingOut"
       },
+      "NamedObjectItem": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "title": "Kind",
+            "description": "What kind of object it is, e.g. 'supplier_invoice'."
+          },
+          "source_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Id",
+            "description": "Its id in the source. Null when only its period is named."
+          },
+          "scope": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "title": "Scope",
+            "description": "What identifies it beside its source id, for a sync keying its objects on something the consumer runs several of: `{\"location_id\": \"paris\"}`. Empty otherwise."
+          },
+          "period": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Period",
+            "description": "The period it falls in, when the issue names one."
+          }
+        },
+        "type": "object",
+        "required": [
+          "kind",
+          "source_id",
+          "scope",
+          "period"
+        ],
+        "title": "NamedObjectItem"
+      },
+      "NeverRetry": {
+        "properties": {
+          "action": {
+            "type": "string",
+            "const": "never_retry",
+            "title": "Action",
+            "description": "Give up on it, until it is retried."
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/NeverRetryReason"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Why it is given up on, kept in its history."
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note",
+            "description": "Free text, kept in its history: required with `other`."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "action"
+        ],
+        "title": "NeverRetry"
+      },
+      "NeverRetryReason": {
+        "type": "string",
+        "enum": [
+          "booked_by_hand",
+          "not_needed",
+          "duplicate",
+          "other"
+        ],
+        "title": "NeverRetryReason"
+      },
       "NextDocumentNumber": {
         "properties": {
           "bookyear_name": {
@@ -51777,23 +54319,80 @@
         ],
         "title": "NlPaymentTermsSplit"
       },
+      "ObjectActionRequest": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/Retry"
+          },
+          {
+            "$ref": "#/components/schemas/NeverRetry"
+          },
+          {
+            "$ref": "#/components/schemas/MarkSynced"
+          },
+          {
+            "$ref": "#/components/schemas/BookAgain"
+          }
+        ],
+        "title": "ObjectActionRequest",
+        "description": "One of the object's `actions`.",
+        "discriminator": {
+          "propertyName": "action",
+          "mapping": {
+            "book_again": "#/components/schemas/BookAgain",
+            "mark_synced": "#/components/schemas/MarkSynced",
+            "never_retry": "#/components/schemas/NeverRetry",
+            "retry": "#/components/schemas/Retry"
+          }
+        }
+      },
+      "ObjectCounts": {
+        "properties": {
+          "total": {
+            "type": "integer",
+            "title": "Total",
+            "description": "How many objects match the filters."
+          },
+          "by_status": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "By Status",
+            "description": "How many of them are in each status, e.g. `{\"failed\": 2}`."
+          }
+        },
+        "type": "object",
+        "required": [
+          "total",
+          "by_status"
+        ],
+        "title": "ObjectCounts"
+      },
       "ObjectDetail": {
         "properties": {
           "id": {
             "type": "string",
             "format": "uuid",
             "title": "Id",
-            "description": "The object's id: read it with `GET \u2026/objects/{kind}/{id}`."
+            "description": "The object's id: read an agentic sync's with `GET \u2026/objects/{kind}/{id}`."
           },
           "kind": {
             "type": "string",
             "title": "Kind",
-            "description": "The object's type, e.g. 'supplier_invoice'."
+            "description": "What kind of object it is, e.g. 'supplier_invoice'."
           },
           "capability": {
-            "type": "string",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
             "title": "Capability",
-            "description": "Key of the capability that handles it."
+            "description": "Key of the capability that handles it. Null for a legacy sync."
           },
           "source_id": {
             "type": "string",
@@ -51812,6 +54411,19 @@
             "type": "string",
             "title": "Status",
             "description": "Where it stands, e.g. 'pending', 'success', 'failed', 'skipped', 'never_retry'."
+          },
+          "status_title": {
+            "type": "string",
+            "title": "Status Title",
+            "description": "Name to show, in the requested language; its translation key without one.",
+            "examples": [
+              "Given up on"
+            ]
+          },
+          "status_description": {
+            "type": "string",
+            "title": "Status Description",
+            "description": "What its status means, and what happens to it next."
           },
           "target_id": {
             "anyOf": [
@@ -51879,6 +54491,53 @@
             "title": "Succeeded At",
             "description": "When it was booked."
           },
+          "fields": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Fields",
+            "description": "What the sync kept of it, by its kind's field keys."
+          },
+          "error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error",
+            "description": "Why it failed, in English, when a legacy sync said so."
+          },
+          "issue_ids": {
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "type": "array",
+            "title": "Issue Ids",
+            "description": "The open issues naming it."
+          },
+          "actions": {
+            "items": {
+              "$ref": "#/components/schemas/ActionItem"
+            },
+            "type": "array",
+            "title": "Actions",
+            "description": "What can be done about it, in the order to show them. Post an action that `runs_here` to `\u2026/actions/execute` with its `key`; the others name the route doing them in `params`. A legacy sync's are the kind's actions on its row.",
+            "default": []
+          },
+          "last_action": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/LastAction"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The last action that wrote its row, for a legacy sync: legacy objects have no history."
+          },
           "target": {
             "anyOf": [
               {
@@ -51925,6 +54584,8 @@
           "source_id",
           "scope",
           "status",
+          "status_title",
+          "status_description",
           "target_id",
           "booked_as",
           "attempts",
@@ -51932,6 +54593,9 @@
           "created_at",
           "updated_at",
           "succeeded_at",
+          "fields",
+          "error",
+          "issue_ids",
           "target",
           "history",
           "links",
@@ -51994,23 +54658,57 @@
         ],
         "title": "ObjectEventItem"
       },
+      "ObjectField": {
+        "properties": {
+          "key": {
+            "type": "string",
+            "title": "Key",
+            "description": "Its key in an object's `fields`."
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "text",
+              "date",
+              "datetime",
+              "number",
+              "money"
+            ],
+            "title": "Type",
+            "description": "What its values are."
+          }
+        },
+        "type": "object",
+        "required": [
+          "key",
+          "type"
+        ],
+        "title": "ObjectField"
+      },
       "ObjectItem": {
         "properties": {
           "id": {
             "type": "string",
             "format": "uuid",
             "title": "Id",
-            "description": "The object's id: read it with `GET \u2026/objects/{kind}/{id}`."
+            "description": "The object's id: read an agentic sync's with `GET \u2026/objects/{kind}/{id}`."
           },
           "kind": {
             "type": "string",
             "title": "Kind",
-            "description": "The object's type, e.g. 'supplier_invoice'."
+            "description": "What kind of object it is, e.g. 'supplier_invoice'."
           },
           "capability": {
-            "type": "string",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
             "title": "Capability",
-            "description": "Key of the capability that handles it."
+            "description": "Key of the capability that handles it. Null for a legacy sync."
           },
           "source_id": {
             "type": "string",
@@ -52029,6 +54727,19 @@
             "type": "string",
             "title": "Status",
             "description": "Where it stands, e.g. 'pending', 'success', 'failed', 'skipped', 'never_retry'."
+          },
+          "status_title": {
+            "type": "string",
+            "title": "Status Title",
+            "description": "Name to show, in the requested language; its translation key without one.",
+            "examples": [
+              "Given up on"
+            ]
+          },
+          "status_description": {
+            "type": "string",
+            "title": "Status Description",
+            "description": "What its status means, and what happens to it next."
           },
           "target_id": {
             "anyOf": [
@@ -52095,6 +54806,53 @@
             ],
             "title": "Succeeded At",
             "description": "When it was booked."
+          },
+          "fields": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Fields",
+            "description": "What the sync kept of it, by its kind's field keys."
+          },
+          "error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error",
+            "description": "Why it failed, in English, when a legacy sync said so."
+          },
+          "issue_ids": {
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "type": "array",
+            "title": "Issue Ids",
+            "description": "The open issues naming it."
+          },
+          "actions": {
+            "items": {
+              "$ref": "#/components/schemas/ActionItem"
+            },
+            "type": "array",
+            "title": "Actions",
+            "description": "What can be done about it, in the order to show them. Post an action that `runs_here` to `\u2026/actions/execute` with its `key`; the others name the route doing them in `params`. A legacy sync's are the kind's actions on its row.",
+            "default": []
+          },
+          "last_action": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/LastAction"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The last action that wrote its row, for a legacy sync: legacy objects have no history."
           }
         },
         "type": "object",
@@ -52105,33 +54863,149 @@
           "source_id",
           "scope",
           "status",
+          "status_title",
+          "status_description",
           "target_id",
           "booked_as",
           "attempts",
           "last_error_code",
           "created_at",
           "updated_at",
-          "succeeded_at"
+          "succeeded_at",
+          "fields",
+          "error",
+          "issue_ids"
         ],
         "title": "ObjectItem"
+      },
+      "ObjectKindDescription": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "title": "Kind",
+            "description": "What kind of object it is, e.g. 'supplier_invoice'. List its objects with `GET /consumers/{cid}/syncs/{syncid}/objects/{kind}`."
+          },
+          "capability": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Capability",
+            "description": "Key of the capability that handles them. Null for a legacy sync."
+          },
+          "statuses": {
+            "items": {
+              "$ref": "#/components/schemas/ObjectStatusItem"
+            },
+            "type": "array",
+            "title": "Statuses",
+            "description": "The statuses its objects can be in, as translation keys."
+          },
+          "title": {
+            "type": "string",
+            "title": "Title",
+            "description": "Name to show, in the requested language; its translation key without one. Name a tab with it.",
+            "examples": [
+              "Supplier invoices"
+            ]
+          },
+          "fields": {
+            "items": {
+              "$ref": "#/components/schemas/ObjectField"
+            },
+            "type": "array",
+            "title": "Fields",
+            "description": "What its objects' `fields` hold."
+          },
+          "date_field": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Date Field",
+            "description": "The field `date_from` and `date_to` read, and `\u2026/periods` groups by. Null when they don't apply."
+          },
+          "periods": {
+            "type": "boolean",
+            "title": "Periods",
+            "description": "Whether `GET \u2026/objects/{kind}/periods` groups its objects by period."
+          },
+          "parent": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Parent",
+            "description": "The kind whose object `parent_id` names, to list the objects belonging to it (a POS day's orders)."
+          },
+          "actions": {
+            "items": {
+              "$ref": "#/components/schemas/ActionItem"
+            },
+            "type": "array",
+            "title": "Actions",
+            "description": "What can be done on a legacy sync's kind, not on one object: run one with `\u2026/objects/{kind}/actions/execute`. Each object lists the ones on its row. Empty for an agentic sync."
+          }
+        },
+        "type": "object",
+        "required": [
+          "kind",
+          "capability",
+          "statuses",
+          "title",
+          "fields",
+          "date_field",
+          "periods",
+          "parent",
+          "actions"
+        ],
+        "title": "ObjectKindDescription"
       },
       "ObjectKindItem": {
         "properties": {
           "kind": {
             "type": "string",
             "title": "Kind",
-            "description": "The object's type, e.g. 'supplier_invoice'. List its objects with `GET /consumers/{cid}/syncs/{syncid}/objects/{kind}`."
+            "description": "What kind of object it is, e.g. 'supplier_invoice'. List its objects with `GET /consumers/{cid}/syncs/{syncid}/objects/{kind}`."
           },
           "capability": {
-            "type": "string",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
             "title": "Capability",
-            "description": "Key of the capability that handles them."
+            "description": "Key of the capability that handles them. Null for a legacy sync."
+          },
+          "statuses": {
+            "items": {
+              "$ref": "#/components/schemas/ObjectStatusItem"
+            },
+            "type": "array",
+            "title": "Statuses",
+            "description": "The statuses its objects can be in, as translation keys."
           }
         },
         "type": "object",
         "required": [
           "kind",
-          "capability"
+          "capability",
+          "statuses"
         ],
         "title": "ObjectKindItem"
       },
@@ -52149,7 +55023,7 @@
           "kind": {
             "type": "string",
             "title": "Kind",
-            "description": "The object's type, e.g. 'supplier_invoice'."
+            "description": "What kind of object it is, e.g. 'supplier_invoice'."
           },
           "id": {
             "type": "string",
@@ -52186,6 +55060,100 @@
           "status"
         ],
         "title": "ObjectLink"
+      },
+      "ObjectPeriod": {
+        "properties": {
+          "period": {
+            "type": "string",
+            "format": "date",
+            "title": "Period",
+            "description": "The day its objects are dated."
+          },
+          "count": {
+            "type": "integer",
+            "title": "Count",
+            "description": "How many objects it holds."
+          },
+          "entries": {
+            "type": "integer",
+            "title": "Entries",
+            "description": "How many accounting entries it was posted as."
+          },
+          "entry": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Entry",
+            "description": "The entry it was posted as, when exactly one."
+          },
+          "status": {
+            "type": "string",
+            "title": "Status",
+            "description": "'failed' when an open issue names the period, 'success' otherwise."
+          },
+          "issue_ids": {
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "type": "array",
+            "title": "Issue Ids",
+            "description": "The open issues naming the period."
+          }
+        },
+        "type": "object",
+        "required": [
+          "period",
+          "count",
+          "entries",
+          "entry",
+          "status",
+          "issue_ids"
+        ],
+        "title": "ObjectPeriod"
+      },
+      "ObjectStatusItem": {
+        "properties": {
+          "key": {
+            "type": "string",
+            "title": "Key",
+            "description": "The status, as an object's `status` gives it.",
+            "examples": [
+              "never_retry"
+            ]
+          },
+          "title": {
+            "type": "string",
+            "title": "Title",
+            "description": "Name to show, in the requested language; its translation key without one.",
+            "examples": [
+              "Given up on"
+            ]
+          },
+          "description": {
+            "type": "string",
+            "title": "Description",
+            "description": "What it means for the object, and what happens to it next."
+          },
+          "settled": {
+            "type": "boolean",
+            "title": "Settled",
+            "description": "An execution never processes it again, until the consumer retries it."
+          }
+        },
+        "type": "object",
+        "required": [
+          "key",
+          "title",
+          "description",
+          "settled"
+        ],
+        "title": "ObjectStatusItem"
       },
       "ObjectivesItem": {
         "properties": {
@@ -54899,6 +57867,21 @@
               "Europe/Paris"
             ]
           },
+          "currency": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Currency",
+            "description": "Currency of the location (ISO 4217)",
+            "examples": [
+              "EUR"
+            ]
+          },
           "address": {
             "anyOf": [
               {
@@ -55789,6 +58772,21 @@
               21.0
             ]
           },
+          "currency": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Currency",
+            "description": "Currency of the closure (ISO 4217)",
+            "examples": [
+              "EUR"
+            ]
+          },
           "payments": {
             "anyOf": [
               {
@@ -56122,7 +59120,7 @@
           "total": {
             "type": "number",
             "title": "Total",
-            "description": "Total amount including tax of the order line item",
+            "description": "Amount paid for the line, tax included, after discounts. It already includes the price of the line's modifiers.",
             "examples": [
               11
             ]
@@ -56242,7 +59240,7 @@
               }
             ],
             "title": "Modifiers",
-            "description": "List of modifiers",
+            "description": "Options chosen for this item, such as a size or a topping. Their price is already in the line total: do not add it again. When a POS sells an option as a product of its own, the option is a separate order line, not a modifier.",
             "default": []
           },
           "prepayment_method_id": {
@@ -56312,6 +59310,21 @@
             "description": "Indicates the timezone of the location. TZ notation, e.g. Europe/Brussels .",
             "examples": [
               "Europe/Paris"
+            ]
+          },
+          "currency": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Currency",
+            "description": "Currency of the location (ISO 4217)",
+            "examples": [
+              "EUR"
             ]
           },
           "address": {
@@ -58448,6 +61461,20 @@
         ],
         "title": "PayoutType"
       },
+      "PlatformLink": {
+        "properties": {
+          "url": {
+            "type": "string",
+            "title": "Url",
+            "description": "The page of Chift's platform, carrying the consumer's token: valid 30 minutes."
+          }
+        },
+        "type": "object",
+        "required": [
+          "url"
+        ],
+        "title": "PlatformLink"
+      },
       "PostAccessLinkItem": {
         "properties": {
           "syncid": {
@@ -58958,7 +61985,7 @@
           "refill_suggested": {
             "type": "boolean",
             "title": "Refill Suggested",
-            "description": "Mappings are missing: `POST \u2026/ai-fill` may fill them, then preview again."
+            "description": "Mappings are missing: fill them, then preview again."
           },
           "missing_accounts": {
             "items": {
@@ -59195,6 +62222,22 @@
             "title": "Outcome",
             "description": "`created`: the sync creates it; `default`: it goes to the table's default account."
           },
+          "capability": {
+            "type": "string",
+            "title": "Capability",
+            "description": "The capability booking the source objects.",
+            "examples": [
+              "spend_to_accounting.SupplierInvoices"
+            ]
+          },
+          "capability_title": {
+            "type": "string",
+            "title": "Capability Title",
+            "description": "Name to show, in the requested language; its translation key without one.",
+            "examples": [
+              "Supplier invoices"
+            ]
+          },
           "source_ids": {
             "items": {
               "type": "string"
@@ -59209,6 +62252,8 @@
           "number",
           "account",
           "outcome",
+          "capability",
+          "capability_title",
           "source_ids"
         ],
         "title": "PreviewMissingAccount"
@@ -61574,6 +64619,22 @@
           "source_ref"
         ],
         "title": "ReservationItem"
+      },
+      "Retry": {
+        "properties": {
+          "action": {
+            "type": "string",
+            "const": "retry",
+            "title": "Action",
+            "description": "Book it again now."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "action"
+        ],
+        "title": "Retry"
       },
       "ReturnFeesItem": {
         "properties": {
@@ -64794,11 +67855,12 @@
             "type": "string",
             "enum": [
               "open",
+              "waiting",
               "resolved",
               "ignored"
             ],
             "title": "Status",
-            "description": "Open until the objects it holds up are booked or never retried."
+            "description": "`open` until the objects it holds up are booked or never retried. `waiting` once the consumer fixed its cause (reconnected, mapped the row), until the next execution books them or raises it again."
           },
           "kind": {
             "type": "string",
@@ -64817,6 +67879,29 @@
             ],
             "title": "Owner",
             "description": "Who acts on it."
+          },
+          "level": {
+            "type": "string",
+            "enum": [
+              "error",
+              "warning"
+            ],
+            "title": "Level",
+            "description": "How serious it is."
+          },
+          "connection_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Connection Id",
+            "description": "The connection it was raised on, the one it is fixed on."
+          },
+          "integration_name": {
+            "type": "string",
+            "title": "Integration Name",
+            "description": "The integration of that connection.",
+            "examples": [
+              "Spendesk"
+            ]
           },
           "code": {
             "type": "string",
@@ -64867,6 +67952,21 @@
             "title": "Scope",
             "description": "What it is limited to: the folder, location or bank account of the objects it holds up (`{\"location_id\": \"paris\"}`), empty if none. An issue holding up no object names the capability whose step failed: `{\"capability\": key}` (its fetch), `{\"setup\": key}` (its setup) or `{\"mode\": key}` (its chosen mode cannot run)."
           },
+          "capability_title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Capability Title",
+            "description": "Name of the capability `scope` names, in the requested language; its translation key without one. Null for an issue holding up objects, or a capability the sync no longer declares.",
+            "examples": [
+              "Daily sales"
+            ]
+          },
           "occurrences": {
             "type": "integer",
             "title": "Occurrences",
@@ -64897,6 +67997,19 @@
             "title": "Resolved At",
             "description": "When it was resolved. Null while it is not."
           },
+          "closed_by": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Closed By",
+            "description": "Who closed it by hand, and why: the action's `by`, `caller`, `scope`, `reason` and `note`. Null while it is open, or when the sync resolved it."
+          },
           "objects_count": {
             "type": "integer",
             "title": "Objects Count",
@@ -64904,11 +68017,19 @@
           },
           "actions": {
             "items": {
-              "type": "string"
+              "$ref": "#/components/schemas/ActionItem"
             },
             "type": "array",
             "title": "Actions",
-            "description": "What fixes it, e.g. 'fix_mapping', 'retry', 'never_retry'."
+            "description": "What can be done about it, in the order to show them. Post an action that `runs_here` to `\u2026/actions/execute` with its `key`; the others name the route doing them in `params`. None once it is not open."
+          },
+          "objects": {
+            "items": {
+              "$ref": "#/components/schemas/NamedObjectItem"
+            },
+            "type": "array",
+            "title": "Objects",
+            "description": "What a legacy sync's issue names: the objects, and the periods, its latest occurrences are about."
           }
         },
         "type": "object",
@@ -64917,20 +68038,254 @@
           "status",
           "kind",
           "owner",
+          "level",
+          "connection_id",
+          "integration_name",
           "code",
           "title",
           "description",
           "message",
           "cause",
           "scope",
+          "capability_title",
           "occurrences",
           "first_seen_at",
           "last_seen_at",
           "resolved_at",
+          "closed_by",
           "objects_count",
           "actions"
         ],
         "title": "SyncIssue"
+      },
+      "SyncIssueDetail": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id",
+            "description": "The issue's id."
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "open",
+              "waiting",
+              "resolved",
+              "ignored"
+            ],
+            "title": "Status",
+            "description": "`open` until the objects it holds up are booked or never retried. `waiting` once the consumer fixed its cause (reconnected, mapped the row), until the next execution books them or raises it again."
+          },
+          "kind": {
+            "type": "string",
+            "title": "Kind",
+            "description": "What kind of problem it is, and so who acts on it.",
+            "examples": [
+              "configuration"
+            ]
+          },
+          "owner": {
+            "type": "string",
+            "enum": [
+              "consumer",
+              "self_healing",
+              "engineering"
+            ],
+            "title": "Owner",
+            "description": "Who acts on it."
+          },
+          "level": {
+            "type": "string",
+            "enum": [
+              "error",
+              "warning"
+            ],
+            "title": "Level",
+            "description": "How serious it is."
+          },
+          "connection_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Connection Id",
+            "description": "The connection it was raised on, the one it is fixed on."
+          },
+          "integration_name": {
+            "type": "string",
+            "title": "Integration Name",
+            "description": "The integration of that connection.",
+            "examples": [
+              "Spendesk"
+            ]
+          },
+          "code": {
+            "type": "string",
+            "title": "Code",
+            "description": "The error code.",
+            "examples": [
+              "ERROR_SYNC_MISSING_MAPPING_VALUE"
+            ]
+          },
+          "title": {
+            "type": "string",
+            "title": "Title",
+            "description": "What the problem is, for the consumer: in `language` when we word this error in it, the error code's English title otherwise."
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description",
+            "description": "What to do about it, worded as `title` is."
+          },
+          "message": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Message",
+            "description": "What its last occurrence said: the technical detail, in English."
+          },
+          "cause": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Cause",
+            "description": "What the objects it holds up have in common."
+          },
+          "scope": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Scope",
+            "description": "What it is limited to: the folder, location or bank account of the objects it holds up (`{\"location_id\": \"paris\"}`), empty if none. An issue holding up no object names the capability whose step failed: `{\"capability\": key}` (its fetch), `{\"setup\": key}` (its setup) or `{\"mode\": key}` (its chosen mode cannot run)."
+          },
+          "capability_title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Capability Title",
+            "description": "Name of the capability `scope` names, in the requested language; its translation key without one. Null for an issue holding up objects, or a capability the sync no longer declares.",
+            "examples": [
+              "Daily sales"
+            ]
+          },
+          "occurrences": {
+            "type": "integer",
+            "title": "Occurrences",
+            "description": "How many times executions raised it."
+          },
+          "first_seen_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "First Seen At",
+            "description": "When it was first raised."
+          },
+          "last_seen_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Last Seen At",
+            "description": "When it was last raised."
+          },
+          "resolved_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Resolved At",
+            "description": "When it was resolved. Null while it is not."
+          },
+          "closed_by": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Closed By",
+            "description": "Who closed it by hand, and why: the action's `by`, `caller`, `scope`, `reason` and `note`. Null while it is open, or when the sync resolved it."
+          },
+          "objects_count": {
+            "type": "integer",
+            "title": "Objects Count",
+            "description": "How many objects it holds up."
+          },
+          "actions": {
+            "items": {
+              "$ref": "#/components/schemas/ActionItem"
+            },
+            "type": "array",
+            "title": "Actions",
+            "description": "What can be done about it, in the order to show them. Post an action that `runs_here` to `\u2026/actions/execute` with its `key`; the others name the route doing them in `params`. None once it is not open."
+          },
+          "objects": {
+            "items": {
+              "$ref": "#/components/schemas/NamedObjectItem"
+            },
+            "type": "array",
+            "title": "Objects",
+            "description": "What a legacy sync's issue names: the objects, and the periods, its latest occurrences are about."
+          },
+          "objects_by_kind": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Objects By Kind",
+            "description": "How many objects of each kind it holds up: list them with `GET \u2026/issues/{issue_id}/objects`.",
+            "examples": [
+              {
+                "supplier_invoice": 12
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "status",
+          "kind",
+          "owner",
+          "level",
+          "connection_id",
+          "integration_name",
+          "code",
+          "title",
+          "description",
+          "message",
+          "cause",
+          "scope",
+          "capability_title",
+          "occurrences",
+          "first_seen_at",
+          "last_seen_at",
+          "resolved_at",
+          "closed_by",
+          "objects_count",
+          "actions",
+          "objects_by_kind"
+        ],
+        "title": "SyncIssueDetail"
       },
       "SyncSkipReason": {
         "type": "string",
