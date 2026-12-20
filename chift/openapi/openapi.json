@@ -42634,11 +42634,21 @@
             "anyOf": [
               {
                 "additionalProperties": {
-                  "additionalProperties": true,
-                  "type": "object"
+                  "anyOf": [
+                    {
+                      "additionalProperties": true,
+                      "type": "object"
+                    },
+                    {
+                      "type": "boolean"
+                    }
+                  ]
                 },
                 "propertyNames": {
-                  "const": "hideIf"
+                  "enum": [
+                    "hideIf",
+                    "keepIfFilled"
+                  ]
                 },
                 "type": "object"
               },
@@ -42700,11 +42710,21 @@
             "anyOf": [
               {
                 "additionalProperties": {
-                  "additionalProperties": true,
-                  "type": "object"
+                  "anyOf": [
+                    {
+                      "additionalProperties": true,
+                      "type": "object"
+                    },
+                    {
+                      "type": "boolean"
+                    }
+                  ]
                 },
                 "propertyNames": {
-                  "const": "hideIf"
+                  "enum": [
+                    "hideIf",
+                    "keepIfFilled"
+                  ]
                 },
                 "type": "object"
               },
@@ -42766,11 +42786,21 @@
             "anyOf": [
               {
                 "additionalProperties": {
-                  "additionalProperties": true,
-                  "type": "object"
+                  "anyOf": [
+                    {
+                      "additionalProperties": true,
+                      "type": "object"
+                    },
+                    {
+                      "type": "boolean"
+                    }
+                  ]
                 },
                 "propertyNames": {
-                  "const": "hideIf"
+                  "enum": [
+                    "hideIf",
+                    "keepIfFilled"
+                  ]
                 },
                 "type": "object"
               },
@@ -42854,11 +42884,21 @@
             "anyOf": [
               {
                 "additionalProperties": {
-                  "additionalProperties": true,
-                  "type": "object"
+                  "anyOf": [
+                    {
+                      "additionalProperties": true,
+                      "type": "object"
+                    },
+                    {
+                      "type": "boolean"
+                    }
+                  ]
                 },
                 "propertyNames": {
-                  "const": "hideIf"
+                  "enum": [
+                    "hideIf",
+                    "keepIfFilled"
+                  ]
                 },
                 "type": "object"
               },
@@ -63909,11 +63949,21 @@
             "anyOf": [
               {
                 "additionalProperties": {
-                  "additionalProperties": true,
-                  "type": "object"
+                  "anyOf": [
+                    {
+                      "additionalProperties": true,
+                      "type": "object"
+                    },
+                    {
+                      "type": "boolean"
+                    }
+                  ]
                 },
                 "propertyNames": {
-                  "const": "hideIf"
+                  "enum": [
+                    "hideIf",
+                    "keepIfFilled"
+                  ]
                 },
                 "type": "object"
               },

@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.7.2 - 2026-12-20
+- syncs: mapping and sub-mapping `conditions` accept boolean values, so syncs using `keepIfFilled` parse again (`Sync.get`, `Sync.all`)
+
 ## 0.7.1 - 2026-12-19
 - pos: add `currency` on locations and closures, the ISO 4217 code of the location's or closure's currency when the POS gives one
 - pms: add `currency` on locations
