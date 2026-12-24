@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.7.4 - 2026-12-24
+- pos: add `employee_id` and `employee_name` on order lines, the employee (e.g. the waiter) who served the line when the POS gives one
+
 ## 0.7.3 - 2026-12-24
 - pos: add `sku` on products, the stock keeping unit set in the POS when it gives one
 

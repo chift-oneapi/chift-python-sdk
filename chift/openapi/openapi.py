@@ -10208,6 +10208,18 @@ class POSItem(BaseModel):
         examples=["giftVoucher"],
         title="Prepayment Method Id",
     )
+    employee_id: Optional[str] = Field(
+        None,
+        description="Identifier in the POS of the employee (e.g. the waiter) who served the line",
+        examples=["<pos-employee-id>"],
+        title="Employee Id",
+    )
+    employee_name: Optional[str] = Field(
+        None,
+        description="Name of the employee who served the line, as entered in the POS",
+        examples=["John"],
+        title="Employee Name",
+    )
 
 
 class POSPaymentItem(BaseModel):
