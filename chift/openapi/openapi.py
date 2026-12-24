@@ -10310,6 +10310,12 @@ class POSProductItem(BaseModel):
         examples=["<pos-accounting-category-id>"],
         title="Accounting Category Ids",
     )
+    sku: Optional[str] = Field(
+        None,
+        description="Stock keeping unit (SKU) of the product, as set in the POS",
+        examples=["PIZZA-MARG-01"],
+        title="Sku",
+    )
 
 
 class Partner(BaseModel):

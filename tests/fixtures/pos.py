@@ -211,6 +211,7 @@ PRODUCT_ALL = {
             "description": "Freshly brewed coffee",
             "prices": [{"unit_price": 1.75, "tax_rate": 20.0}],
             "accounting_category_ids": ["acc-cat-001"],
+            "sku": "COFFEE-01",
         },
         {
             "id": "prod-002",

@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.7.3 - 2026-12-24
+- pos: add `sku` on products, the stock keeping unit set in the POS when it gives one
+
 ## 0.7.2 - 2026-12-20
 - syncs: mapping and sub-mapping `conditions` accept boolean values, so syncs using `keepIfFilled` parse again (`Sync.get`, `Sync.all`)
 
