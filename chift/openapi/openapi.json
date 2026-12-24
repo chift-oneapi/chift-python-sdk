@@ -59990,6 +59990,21 @@
             "examples": [
               "<pos-accounting-category-id>"
             ]
+          },
+          "sku": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sku",
+            "description": "Stock keeping unit (SKU) of the product, as set in the POS",
+            "examples": [
+              "PIZZA-MARG-01"
+            ]
           }
         },
         "type": "object",

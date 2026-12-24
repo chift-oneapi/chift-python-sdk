@@ -145,6 +145,9 @@ def test_product_all(pos_consumer: Consumer):
     for product in products:
         assert product.name
 
+    assert "sku" in type(products[0]).model_fields
+    assert products[0].sku == "COFFEE-01"
+
 
 @pytest.mark.mock_chift_response(
     pos.PRODUCT_CATEGORY_ALL,
