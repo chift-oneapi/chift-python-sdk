@@ -115,6 +115,13 @@ def test_order(pos_consumer: Consumer):
     assert first.items[0].prepayment_method_id is None
     assert second.items[0].prepayment_method_id == "giftVoucher"
 
+    assert "employee_id" in type(first.items[0]).model_fields
+    assert "employee_name" in type(first.items[0]).model_fields
+    assert first.items[0].employee_id == "emp-001"
+    assert first.items[0].employee_name == "John"
+    assert second.items[0].employee_id is None
+    assert second.items[0].employee_name is None
+
 
 @pytest.mark.mock_chift_response(pos.CLOSURE)
 def test_closure(pos_consumer: Consumer):

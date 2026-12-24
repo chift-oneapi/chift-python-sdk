@@ -59297,6 +59297,36 @@
             "examples": [
               "giftVoucher"
             ]
+          },
+          "employee_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Employee Id",
+            "description": "Identifier in the POS of the employee (e.g. the waiter) who served the line",
+            "examples": [
+              "<pos-employee-id>"
+            ]
+          },
+          "employee_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Employee Name",
+            "description": "Name of the employee who served the line, as entered in the POS",
+            "examples": [
+              "John"
+            ]
           }
         },
         "type": "object",

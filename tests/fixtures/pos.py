@@ -129,6 +129,8 @@ ORDER_ALL = {
                     "description": "Coffee Small",
                     "tax_rate": 20.0,
                     "product_id": "var-001",
+                    "employee_id": "emp-001",
+                    "employee_name": "John",
                 }
             ],
             "payments": [
