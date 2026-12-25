@@ -131,6 +131,9 @@ ORDER_ALL = {
                     "product_id": "var-001",
                     "employee_id": "emp-001",
                     "employee_name": "John",
+                    "discounts": [
+                        {"name": "Happy hour", "total": 10.0, "type": "DISCOUNT"}
+                    ],
                 }
             ],
             "payments": [

@@ -1707,6 +1707,7 @@ class DatastoreStatus(Enum):
 
 class DiscountType(Enum):
     OFFERED = "OFFERED"
+    DISCOUNT = "DISCOUNT"
     UNKNOWN = "UNKNOWN"
     LOSS = "LOSS"
 

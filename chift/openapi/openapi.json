@@ -43656,6 +43656,7 @@
         "type": "string",
         "enum": [
           "OFFERED",
+          "DISCOUNT",
           "UNKNOWN",
           "LOSS"
         ],
