@@ -122,6 +122,8 @@ def test_order(pos_consumer: Consumer):
     assert second.items[0].employee_id is None
     assert second.items[0].employee_name is None
 
+    assert first.items[0].discounts[0].type.value == "DISCOUNT"
+
 
 @pytest.mark.mock_chift_response(pos.CLOSURE)
 def test_closure(pos_consumer: Consumer):

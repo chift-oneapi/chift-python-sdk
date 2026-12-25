@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.7.5 - 2026-12-25
+- pos/pms: add `DISCOUNT` to `DiscountType`, so order and invoice lines with a discount of this type parse
+
 ## 0.7.4 - 2026-12-24
 - pos: add `employee_id` and `employee_name` on order lines, the employee (e.g. the waiter) who served the line when the POS gives one
 
