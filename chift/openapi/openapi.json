@@ -45587,6 +45587,21 @@
             "examples": [
               "<accounting-matching-number>"
             ]
+          },
+          "analytic_distribution": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/AnalyticDistribution"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Analytic Distribution",
+            "description": "List of analytic distributions for the line item. Each distribution specifies an analytic plan and the allocation of the line item's amount across analytic accounts using percentages. Not supported on all accounting systems."
           }
         },
         "type": "object",
@@ -45660,6 +45675,21 @@
             "examples": [
               "<accounting-matching-number>"
             ]
+          },
+          "analytic_distribution": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/AnalyticDistribution"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Analytic Distribution",
+            "description": "List of analytic distributions for the line item. Each distribution specifies an analytic plan and the allocation of the line item's amount across analytic accounts using percentages. Not supported on all accounting systems."
           },
           "counterpart_account": {
             "type": "string",
@@ -47261,6 +47291,101 @@
             ],
             "title": "Partners",
             "description": "List of partners related to the invoice"
+          },
+          "invoice_type": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PMSInvoiceType"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Whether the document is an invoice or a refund (credit note)"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PMSInvoiceStatus"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Whether the document is issued, or still waits for its validation (by a tax authority). Unset where the PMS does not tell"
+          },
+          "credited_invoice_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Credited Invoice Id",
+            "description": "Unique identifier of the invoice credited by this refund",
+            "examples": [
+              "<invoice-id>"
+            ]
+          },
+          "pdf": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pdf",
+            "description": "The document as issued by the PMS, a base64-encoded PDF"
+          },
+          "currency": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Currency",
+            "description": "Currency of the invoice, ISO 4217",
+            "examples": [
+              "EUR"
+            ]
+          },
+          "currency_exchange_rate": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Currency Exchange Rate",
+            "description": "Exchange rate from the invoice's currency to the property's. Unset where they are the same, or where the PMS does not tell",
+            "examples": [
+              0.92
+            ]
+          },
+          "due_date": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Due Date",
+            "description": "Due date of the invoice",
+            "examples": [
+              "2023-10-31"
+            ]
           }
         },
         "type": "object",
@@ -57386,6 +57511,71 @@
               "<pms-ledger-account-code>"
             ]
           },
+          "invoice_ids": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Invoice Ids",
+            "description": "The invoices in force covering it: empty when none does, unset where the PMS does not tell",
+            "examples": [
+              [
+                "<pms-invoice-id>"
+              ]
+            ]
+          },
+          "payment_method_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Payment Method Id",
+            "description": "For a payment: the method it was made with, as the payment methods list it. Unset for any other transaction, and where the PMS does not tell",
+            "examples": [
+              "<pms-payment-method-id>"
+            ]
+          },
+          "taxed_transaction_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Taxed Transaction Id",
+            "description": "For a VAT: the transaction it is charged on. Unset for any other transaction, a tax of another kind (a city tax) included, and where the PMS does not tell",
+            "examples": [
+              "<pms-transaction-id>"
+            ]
+          },
+          "stay_in_progress": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Stay In Progress",
+            "description": "Whether the stay it is posted on is still going (not checked out, cancelled nor a no-show): its invoice may be still to come. Unset where it is posted on no stay, or the PMS does not tell",
+            "examples": [
+              false
+            ]
+          },
           "status": {
             "$ref": "#/components/schemas/PMSAccountingTransactionStatus",
             "description": "string indicating if invoice has been posted (finalized) in the pms system.",
@@ -57798,6 +57988,101 @@
             "title": "Partners",
             "description": "List of partners related to the invoice"
           },
+          "invoice_type": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PMSInvoiceType"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Whether the document is an invoice or a refund (credit note)"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PMSInvoiceStatus"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Whether the document is issued, or still waits for its validation (by a tax authority). Unset where the PMS does not tell"
+          },
+          "credited_invoice_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Credited Invoice Id",
+            "description": "Unique identifier of the invoice credited by this refund",
+            "examples": [
+              "<invoice-id>"
+            ]
+          },
+          "pdf": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pdf",
+            "description": "The document as issued by the PMS, a base64-encoded PDF"
+          },
+          "currency": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Currency",
+            "description": "Currency of the invoice, ISO 4217",
+            "examples": [
+              "EUR"
+            ]
+          },
+          "currency_exchange_rate": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Currency Exchange Rate",
+            "description": "Exchange rate from the invoice's currency to the property's. Unset where they are the same, or where the PMS does not tell",
+            "examples": [
+              0.92
+            ]
+          },
+          "due_date": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Due Date",
+            "description": "Due date of the invoice",
+            "examples": [
+              "2023-10-31"
+            ]
+          },
           "items": {
             "items": {
               "$ref": "#/components/schemas/PMSOrderLineItem"
@@ -57860,6 +58145,21 @@
             "examples": [
               121.0
             ]
+          },
+          "transactions": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/PMSAccountingTransactionItem"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Transactions",
+            "description": "The posted accounting transactions it lists (a refund: those of the invoice it credits), with the invoices covering them now. Unset where the PMS does not tell"
           }
         },
         "type": "object",
@@ -57874,6 +58174,22 @@
           "total"
         ],
         "title": "PMSInvoiceFullItem"
+      },
+      "PMSInvoiceStatus": {
+        "type": "string",
+        "enum": [
+          "issued",
+          "pending"
+        ],
+        "title": "PMSInvoiceStatus"
+      },
+      "PMSInvoiceType": {
+        "type": "string",
+        "enum": [
+          "customer_invoice",
+          "customer_refund"
+        ],
+        "title": "PMSInvoiceType"
       },
       "PMSLocationItem": {
         "properties": {
@@ -64456,7 +64772,14 @@
             ]
           },
           "total_orders": {
-            "type": "integer",
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
             "title": "Total Orders",
             "description": "Total number of orders for the period",
             "examples": [
@@ -64485,8 +64808,7 @@
           "currency",
           "total",
           "tax_amount",
-          "category",
-          "total_orders"
+          "category"
         ],
         "title": "ReportOrders"
       },

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.7.6 - 2026-12-28
+- pms: add `invoice_type` (`customer_invoice` / `customer_refund`), `status` (`issued` / `pending`), `credited_invoice_id` (the invoice a refund credits), `pdf` (base64), `currency`, `currency_exchange_rate` and `due_date` on invoices
+- pms: add `transactions` on invoices, the accounting transactions an invoice lists
+- pms: add `invoice_ids`, `payment_method_id`, `taxed_transaction_id` and `stay_in_progress` on accounting transactions
+- accounting: add `analytic_distribution` on financial entry lines
+- pos: `total_orders` is optional on report orders, not every POS gives it
+
 ## 0.7.5 - 2026-12-25
 - pos/pms: add `DISCOUNT` to `DiscountType`, so order and invoice lines with a discount of this type parse
 
