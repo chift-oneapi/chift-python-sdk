@@ -46728,7 +46728,8 @@
               }
             ],
             "title": "Tax Code",
-            "description": "Indicates the Tax Code used for the entry item. This is the Id of the Tax Code instance in the accounting software.",
+            "description": "Deprecated. Use 'tax_info.tax_code' instead. Do not send both.",
+            "deprecated": true,
             "examples": [
               "<accounting-tax-code>"
             ]
@@ -50348,6 +50349,38 @@
             "title": "Analytic Distribution",
             "description": "List of analytic distributions for the line item. Each distribution specifies an analytic plan and the associated analytic accounts with their percentages.",
             "default": []
+          },
+          "start_date": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Start Date",
+            "description": "First day of the period the line covers (format: YYYY-MM-DD), e.g. a subscription's billing period. Used to book prepaid income or expenses (accruals and deferrals). Empty when the line covers no period, e.g. a one-off fee.",
+            "examples": [
+              "2026-01-01"
+            ]
+          },
+          "end_date": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "End Date",
+            "description": "Last day, included, of the period the line covers (format: YYYY-MM-DD). Used to book prepaid income or expenses (accruals and deferrals). Empty when the line covers no period, e.g. a one-off fee.",
+            "examples": [
+              "2026-01-31"
+            ]
           }
         },
         "type": "object",
