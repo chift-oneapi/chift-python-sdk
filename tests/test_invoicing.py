@@ -1,6 +1,9 @@
+from datetime import date
+
 import pytest
 
 from chift.openapi.models import Consumer
+from chift.openapi.openapi import InvoiceLineItemOut
 from tests.fixtures import invoicing
 
 
@@ -239,3 +242,16 @@ def test_custom(invoicing_consumer: Consumer):
     #     )
     #
     # assert "was not created" in str(e.value)
+
+
+def test_invoice_line_period():
+    line = invoicing.INVOICE_ALL["items"][0]["lines"][0]
+
+    parsed = InvoiceLineItemOut(**line, start_date="2026-01-01", end_date="2026-01-31")
+    assert parsed.start_date == date(2026, 1, 1)
+    assert parsed.end_date == date(2026, 1, 31)
+
+    # a line that covers no period has no dates
+    parsed = InvoiceLineItemOut(**line)
+    assert parsed.start_date is None
+    assert parsed.end_date is None

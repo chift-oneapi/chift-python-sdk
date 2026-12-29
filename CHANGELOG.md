@@ -3,6 +3,10 @@
 ## 0.7.8 - 2026-12-29
 - accounting: add `Entry.get`, which reads a single journal entry by its id
 
+## 0.7.7 - 2026-12-29
+- invoicing: add `start_date` and `end_date` on invoice lines, the first and last day (included) of the period the line covers, e.g. a subscription's billing period. Empty when the line covers no period
+- accounting: `tax_code` on journal entry lines is deprecated, use `tax_info.tax_code` instead and do not send both
+
 ## 0.7.6 - 2026-12-28
 - pms: add `invoice_type` (`customer_invoice` / `customer_refund`), `status` (`issued` / `pending`), `credited_invoice_id` (the invoice a refund credits), `pdf` (base64), `currency`, `currency_exchange_rate` and `due_date` on invoices
 - pms: add `transactions` on invoices, the accounting transactions an invoice lists
