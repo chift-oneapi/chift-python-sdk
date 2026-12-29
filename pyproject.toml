@@ -1,6 +1,6 @@
 [tool.poetry]
 name = "chift"
-version = "0.7.7"
+version = "0.7.8"
 description = "Chift API client"
 authors = ["Henry Hertoghe <henry.hertoghe@chift.eu>"]
 readme = "README.md"
