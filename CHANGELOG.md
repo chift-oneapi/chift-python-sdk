@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.7.8 - 2026-12-29
+- accounting: add `Entry.get`, which reads a single journal entry by its id
+
 ## 0.7.6 - 2026-12-28
 - pms: add `invoice_type` (`customer_invoice` / `customer_refund`), `status` (`issued` / `pending`), `credited_invoice_id` (the invoice a refund credits), `pdf` (base64), `currency`, `currency_exchange_rate` and `due_date` on invoices
 - pms: add `transactions` on invoices, the accounting transactions an invoice lists

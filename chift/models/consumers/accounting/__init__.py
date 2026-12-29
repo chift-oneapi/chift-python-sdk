@@ -254,12 +254,21 @@ class JournalEntry(
 
 
 class Entry(
+    ReadMixin[JournalEntryModel],
     PaginationMixin[JournalEntryModel],
     CreateMixin[JournalEntryModel],
 ):
     chift_vertical: ClassVar = "accounting"
     chift_model: ClassVar = "journal-entries"
     model = JournalEntryModel
+
+    def get(self, chift_id: str, client=None, params=None) -> JournalEntryModel:
+        return super().get(
+            chift_id=chift_id,
+            client=client,
+            params=params,
+            chift_model="journal/entries",
+        )
 
     def iter_all(
         self,

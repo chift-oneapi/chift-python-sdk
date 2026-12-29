@@ -127,6 +127,19 @@ def test_entry_all_does_not_leak_into_create(recorder, accounting_api):
     assert paths(calls, "POST")[0].endswith("/accounting/journal-entries")
 
 
+def test_entry_get_does_not_leak_into_create(recorder, accounting_api):
+    """Entry.get() reads journal/entries/{id}, entries are created on journal-entries."""
+    calls, responses = recorder
+    responses.append({"id": "entry-001", "journal_id": "1", "items": []})
+
+    entry = accounting_api.Entry.get("entry-001")
+    accounting_api.Entry.create({"journal_id": "1"}, map_model=False)
+
+    assert entry.id == "entry-001"
+    assert paths(calls, "GET")[0].endswith("/accounting/journal/entries/entry-001")
+    assert paths(calls, "POST")[0].endswith("/accounting/journal-entries")
+
+
 def test_attachment_create_does_not_leak_into_the_next_call(recorder, accounting_api):
     calls, _ = recorder
 
