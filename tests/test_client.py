@@ -1,4 +1,5 @@
 import http.client as httplib
+import time
 
 import pytest
 
@@ -130,3 +131,54 @@ def test_consumer_create_classmethod_resolves_create_path(chift, monkeypatch):
     assert captured["vertical"] == "consumers"
     assert captured["model"] is None
     assert consumer.name == "Acme"
+
+
+class _TestClient:
+    """The in-process engine backbone passes as `test_client`; it has no `post`, so asking `/token` fails."""
+
+    def __init__(self):
+        self.authorizations = []
+
+    def request(self, request_type, url, headers=None, **kwargs):
+        self.authorizations.append(headers["Authorization"])
+        return _FakeResponse()
+
+
+def _token_provider(*validities):
+    tokens = [
+        {"access_token": f"token-{index}", "expires_on": time.time() + validity}
+        for index, validity in enumerate(validities)
+    ]
+    return iter(tokens).__next__
+
+
+def test_token_provider_replaces_the_token_route():
+    engine = _TestClient()
+    chift_client = ChiftClient(
+        test_client=engine, token_provider=_token_provider(1800, 1800)
+    )
+
+    chift_client.get("/some/path")
+    chift_client.get("/some/path")
+
+    assert engine.authorizations == ["Bearer token-0", "Bearer token-0"]
+
+
+def test_token_provider_is_called_again_once_the_token_expired():
+    engine = _TestClient()
+    chift_client = ChiftClient(
+        test_client=engine, token_provider=_token_provider(-1, 1800)
+    )
+
+    chift_client.get("/some/path")
+    chift_client.get("/some/path")
+
+    assert engine.authorizations == ["Bearer token-0", "Bearer token-1"]
+
+
+def test_token_provider_authenticates_the_http_session():
+    chift_client = ChiftClient(token_provider=_token_provider(1800))
+
+    assert chift_client.session.auth.get_auth_header() == {
+        "Authorization": "Bearer token-0"
+    }
