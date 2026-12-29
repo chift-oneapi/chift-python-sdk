@@ -19,7 +19,14 @@ DatalayerMode = Union[bool, Literal["if_available"]]
 
 class ChiftAuth(requests.auth.AuthBase):
     def __init__(
-        self, client_id, client_secret, account_id, url_base, env_id, test_client
+        self,
+        client_id,
+        client_secret,
+        account_id,
+        url_base,
+        env_id,
+        test_client,
+        token_provider=None,
     ):
         self.client_id = client_id
         self.client_secret = client_secret
@@ -28,6 +35,7 @@ class ChiftAuth(requests.auth.AuthBase):
         self.env_id = env_id
         self.test_client = test_client
         self.request_engine = self.test_client or requests
+        self.token_provider = token_provider
 
         self.access_token = None
         self.expires_at = None
@@ -47,6 +55,10 @@ class ChiftAuth(requests.auth.AuthBase):
         if self.access_token:
             if datetime.now() < self.expires_at:
                 return self.access_token
+
+        if self.token_provider:
+            self._parse_token(self.token_provider())
+            return self.access_token
 
         payload = {
             "clientId": self.client_id,
@@ -113,6 +125,7 @@ class ChiftClient:
         self.url_base = kwargs.get("url_base") or url_base
         self.env_id = kwargs.get("env_id")
         self.test_client = kwargs.get("test_client")
+        self.token_provider = kwargs.get("token_provider")
         self.related_chain_execution_id = (
             kwargs.get("related_chain_execution_id") or related_chain_execution_id
         )
@@ -132,6 +145,7 @@ class ChiftClient:
                 self.url_base,
                 self.env_id,
                 self.test_client,
+                self.token_provider,
             )
         elif not self.session:
             self.session = requests.Session()
@@ -142,6 +156,7 @@ class ChiftClient:
                 self.url_base,
                 self.env_id,
                 None,
+                self.token_provider,
             )
 
             if self.max_retries:

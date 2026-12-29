@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.7.7 - 2026-12-29
+- client: `ChiftClient` accepts a `token_provider`, a callable returning `{"access_token": ..., "expires_on": ...}` (`expires_on` as a Unix timestamp). It replaces the call to `/token` and is called again once the token has expired
+
 ## 0.7.6 - 2026-12-28
 - pms: add `invoice_type` (`customer_invoice` / `customer_refund`), `status` (`issued` / `pending`), `credited_invoice_id` (the invoice a refund credits), `pdf` (base64), `currency`, `currency_exchange_rate` and `due_date` on invoices
 - pms: add `transactions` on invoices, the accounting transactions an invoice lists
