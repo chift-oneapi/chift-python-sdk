@@ -354,16 +354,24 @@ def test_folder(accounting_consumer: Consumer):
         assert folder.id
 
 
-@pytest.mark.mock_chift_response(True)
+@pytest.mark.mock_chift_response(accounting.INVOICE_PAYMENT_CREATE)
 def test_invoice_payment_create(accounting_consumer: Consumer):
     payment = {
         "date": "2026-09-20",
         "payment_method_id": "PM_CARD",
         "currency": "EUR",
-        "items": [{"invoice_id": "acc_inv_7", "amount": 121.0}],
+        "items": [
+            {"invoice_id": "acc_inv_7", "amount": 121.0},
+            {"invoice_id": "acc_inv_8", "amount": 50.0},
+        ],
     }
 
-    assert accounting_consumer.accounting.InvoicePayment.create(payment) is True
+    created = accounting_consumer.accounting.InvoicePayment.create(payment)
+
+    assert [
+        (item.invoice_id, item.payment_id, item.matching_number)
+        for item in created.items
+    ] == [("acc_inv_7", "pay_1", "A1"), ("acc_inv_8", None, None)]
 
 
 @pytest.mark.mock_chift_response(accounting.EXPENSE_CREATE)

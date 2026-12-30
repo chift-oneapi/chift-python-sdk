@@ -460,19 +460,46 @@ class Payment(ReadMixin[AccountingPayment]):
         )
 
 
-class InvoicePayment(CreateMixin[AccountingInvoicePayment]):
+class InvoicePayment(
+    CreateMixin[AccountingInvoicePayment],
+    DeleteMixin[AccountingInvoicePayment],
+):
     chift_vertical: ClassVar = "accounting"
     chift_model: ClassVar = "invoices/payments"
     model = AccountingInvoicePayment
 
-    def create(self, data, client=None, params=None, client_request_id=None):
-        """Records a payment on one or more invoices. The API answers with no content: returns ``True``."""
+    def create(
+        self, data, client=None, params=None, client_request_id=None
+    ) -> AccountingInvoicePayment:
+        """Records a payment on one or more invoices.
+
+        Each of the returned ``items`` has the ``payment_id`` created for an ``invoice_id``.
+        ``payment_id`` is ``None`` when the payment was recorded but the accounting system
+        did not return its id: do not send the payment again.
+        """
         return super().create(
             data,
             client=client,
             params=params,
-            map_model=False,
             client_request_id=client_request_id,
+        )
+
+    def delete(
+        self,
+        invoice_id: str,
+        payment_id: str,
+        client=None,
+        params=None,
+        client_request_id=None,
+    ) -> bool:
+        """Removes a payment from an invoice, which is open again for its amount."""
+        return super().delete(
+            invoice_id,
+            client=client,
+            params=params,
+            client_request_id=client_request_id,
+            chift_model="invoices",
+            extra_path=f"payments/{payment_id}",
         )
 
 

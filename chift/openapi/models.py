@@ -8,7 +8,7 @@ from .openapi import AccessLinkItem
 from .openapi import AccountBalance as AccountBalanceModel
 from .openapi import (
     AccountingCategoryItem,
-    AccountingInvoicePaymentIn,
+    AccountingInvoicePaymentOut,
     AccountingVatCode,
     AccountItem,
     AnalyticAccountItemOutMultiAnalyticPlans,
@@ -508,7 +508,7 @@ class AccountBalance(AccountBalanceModel):
     pass
 
 
-class AccountingInvoicePayment(AccountingInvoicePaymentIn):
+class AccountingInvoicePayment(AccountingInvoicePaymentOut):
     pass
 
 
