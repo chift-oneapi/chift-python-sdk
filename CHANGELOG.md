@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.7.9 - 2026-12-30
+- accounting: `InvoicePayment.create` returns the payments created (`items`, each with `invoice_id`, `payment_id` and `matching_number`) instead of `True`. `payment_id` is empty when the payment was recorded but the accounting system did not return its id: do not send it again. Breaking change for callers comparing the result to `True`
+- accounting: add `InvoicePayment.delete(invoice_id, payment_id)`, which removes a payment from an invoice
+
 ## 0.7.8 - 2026-12-29
 - accounting: add `Entry.get`, which reads a single journal entry by its id
 

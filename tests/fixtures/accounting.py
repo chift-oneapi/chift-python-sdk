@@ -513,6 +513,14 @@ EXPENSE_CREATE = {
     ],
 }
 
+INVOICE_PAYMENT_CREATE = {
+    "items": [
+        {"payment_id": "pay_1", "invoice_id": "acc_inv_7", "matching_number": "A1"},
+        # recorded, but the accounting system did not return its id
+        {"payment_id": None, "invoice_id": "acc_inv_8", "matching_number": None},
+    ]
+}
+
 EXPENSE_CATEGORY_ALL = {
     "items": [
         {

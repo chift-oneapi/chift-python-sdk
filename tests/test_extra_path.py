@@ -140,6 +140,20 @@ def test_entry_get_does_not_leak_into_create(recorder, accounting_api):
     assert paths(calls, "POST")[0].endswith("/accounting/journal-entries")
 
 
+def test_invoice_payment_delete_does_not_leak_into_create(recorder, accounting_api):
+    """Payments are created on invoices/payments, deleted on invoices/{id}/payments/{id}."""
+    calls, responses = recorder
+    responses.extend([True, accounting.INVOICE_PAYMENT_CREATE])
+
+    assert accounting_api.InvoicePayment.delete("invoice-001", "payment-001") is True
+    accounting_api.InvoicePayment.create({"items": []})
+
+    assert paths(calls, "DELETE")[0].endswith(
+        "/accounting/invoices/invoice-001/payments/payment-001"
+    )
+    assert paths(calls, "POST")[0].endswith("/accounting/invoices/payments")
+
+
 def test_attachment_create_does_not_leak_into_the_next_call(recorder, accounting_api):
     calls, _ = recorder
 
